@@ -1,0 +1,26 @@
+body {
+  margin: 65px 0 0;
+  background: white;
+  font-family: "Times New Roman", serif;
+}
+
+ul {
+  width: 810px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  list-style: none;
+  background: #43ef67;
+  border: 1px solid #31ba55;
+  line-height: 1;
+}
+
+li {
+  width: 135px;
+  height: 31px;
+  box-sizing: border-box;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 16px;
+  border-right: 1px solid transparent;
+}

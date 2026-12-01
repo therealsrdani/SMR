@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: white;
+}
+
+ul {
+  width: 345px;
+  margin: 37px 0 0 54px;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.08;
+}
+
+li {
+  box-sizing: border-box;
+  width: 345px;
+  height: 44px;
+  padding: 10px 12px 8px;
+  border-bottom: 1.5px solid #999;
+  color: black;
+}
+
+li.selected {
+  background: #32c0d8;
+  color: white;
+  border-bottom: 0;
+}

@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+}
+
+ol {
+  margin: 24px 0 0 25px;
+  padding: 0;
+  list-style: none;
+  counter-reset: items;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+ol li {
+  counter-increment: items;
+}
+
+ol li::before {
+  content: counter(items) ".";
+  color: #57aef4;
+  display: inline-block;
+  width: 37px;
+  font-size: 20px;
+}

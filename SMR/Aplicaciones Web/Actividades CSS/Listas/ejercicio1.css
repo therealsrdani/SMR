@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: white;
+  font-family: "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.social-list {
+  margin: 30px 0 0 30px;
+  padding: 0;
+  list-style: none;
+  line-height: 1.15;
+}
+
+.social-list li {
+  margin: 2px 0;
+}
+
+.social-list span {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-right: 7px;
+  vertical-align: -2px;
+  text-align: center;
+  line-height: 17px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+.facebook {
+  background: #285a9e;
+  color: white;
+  border-radius: 2px;
+  font-size: 16px;
+}
+
+.instagram {
+  background: linear-gradient(135deg, #7258cf, #d00079 55%, #f7a000);
+  border: 2px solid #d8a3bd;
+  border-radius: 4px;
+  width: 13px !important;
+  height: 13px !important;
+  position: relative;
+}
+
+.instagram::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1.5px solid white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+}
+
+.twitter {
+  background: #29a9df;
+  color: white;
+  border-radius: 3px;
+  font-style: italic;
+  font-size: 14px;
+}

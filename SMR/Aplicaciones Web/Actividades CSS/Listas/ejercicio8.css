@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  background: white;
+  font-family: Arial, sans-serif;
+}
+
+.menu,
+.submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu {
+  width: 510px;
+  margin: 8px 0 0;
+  display: flex;
+  background: #48b9e9;
+  color: white;
+  font-size: 16px;
+  line-height: 41px;
+  text-align: center;
+}
+
+.menu > li {
+  position: relative;
+  width: 127px;
+  height: 41px;
+  box-sizing: border-box;
+}
+
+.submenu {
+  width: 195px;
+  margin-left: -34px;
+  margin-top: 0;
+  padding: 5px 0 5px;
+  background: #34a2c7;
+  border: 5px solid #ffbd00;
+  box-sizing: border-box;
+  line-height: 39px;
+  font-size: 15px;
+}
+
+.submenu li {
+  border-bottom: 2px solid #f1f1f1;
+  height: 41px;
+}
