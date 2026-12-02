@@ -1,9 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Lobster&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 body {
   background-image: url(https://img.magnific.com/premium-photo/uk-images-background-wallpaper_573563-11171.jpg?semt=ais_hybrid&w=740&q=80);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  font-family: sans-serif;
   padding: 20px;
 }
 
@@ -11,10 +11,14 @@ h1 {
   font-size: 40px;
   margin-top: 0;
   margin-bottom: 15px;
+  font-family: 'Lobster';
+  font-weight: 900;
 }
 
 h2 {
   font-size: 30px;
+  font-family: 'Montserrat Black';
+  font-weight: 800;
 }
 
 .established {
@@ -23,6 +27,11 @@ h2 {
 
 h1, h2, p {
   text-align: center;
+}
+
+p {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
 }
 
 .menu {
@@ -51,7 +60,6 @@ hr {
 }
 
 h1, h2 {
-  font-family: Impact, serif;
   color: darkblue;
 }
 
