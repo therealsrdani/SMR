@@ -1,0 +1,205 @@
+/* HTML eta BODY: Orrialde osoaren altuera ezartzen du eta
+   kanpoko marjinak kentzen ditu */
+html,body {
+	height: 100%;
+    margin: 0;
+}
+
+/* BODY: Orrialdearen gorputzaren estilo orokorra ezartzen du.
+   Arial letra-tipoa erabiltzen du, atzeko kolorea ezartzen du
+   eta elementuak zutabe batean antolatzen ditu (goitik behera). */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+	display: flex;
+    flex-direction: column;
+}
+
+/* HEADER: Webgunearen goiburua.
+   Atzeko kolore morea, testu zuria, barneko tartea
+   eta testua erdian kokatzeko lerrokatzea ezartzen ditu. */
+header {
+    background-color: #81005D;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* NAV A: Nabigazio-menuaren barruko estekak.
+   Esteken arteko tartea ezartzen du, azpimarra kentzen du,
+   kolore morea erabiltzen du eta letra lodiz bistaratzen ditu. */
+nav a {
+    margin: 10px;
+    text-decoration: none;
+    color: #81005D;
+	font-weight: bold;
+}
+
+
+/* MAIN: Eduki nagusiaren edukiontzia.
+   Eskuragarri dagoen espazioa betetzen du, elementuak lerro berean
+   antolatzen ditu eta barneko tartea (padding) gehitzen du. */
+main {
+	flex: 1;
+    display: flex;
+    padding: 20px;
+}
+
+
+/* EDUKIA: Eduki nagusiaren atala.
+   Beste elementuekin alderatuta, espazioaren hiru zati hartzen ditu
+   eta eskuineko elementuarekiko tartea uzten du. */
+.edukia {
+    flex: 3;
+    margin-right: 20px;
+}
+
+
+/* LATERALA: Alboko panela edo alboko informazioaren atala.
+   Espazioaren zati bat hartzen du, atzeko kolore zuria ezartzen du,
+   barneko tartea gehitzen du eta ertzak biribiltzen ditu. */
+.laterala {
+    flex: 1;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+
+/* NAV: Nabigazio-menuaren edukiontzia.
+   Atzeko kolore zuria, barneko tartea, testuaren lerrokatzea
+   eta itzal bat ezartzen ditu, menuari itxura bereizgarria emateko. */
+nav {
+    background-color: white;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 20px rgba(10,10,0,0.7);
+}
+
+
+/* SECTION ETA ASIDE: Edukiaren atalak eta alboko atalak.
+   Atzeko kolore zuria, barneko tartea eta ertz biribilduak
+   ezartzen ditu bi elementu horietan. */
+section, aside {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+
+/* FOOTER: Webgunearen oina.
+   Atzeko kolore morea, testu zuria, testua erdian lerrokatzea
+   eta barneko tartea ezartzen ditu. */
+footer {
+    background-color: #81005D;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+
+/* ---------- MENU DESPLEGAGARRIA ---------- */
+
+
+/* DESPLEGAGARRIA: Menu desplegagarriaren edukiontzia.
+   Elementuak lerro berean kokatzeko aukera ematen du (horizontalki) eta
+   azpimenuko elementuak kokatzeko erreferentzia gisa erabiltzen da. */
+.desplegagarria {
+    display: inline-block;
+    position: relative;
+}
+
+
+/* DESPBOTOIA: Menu desplegarria irekitzen duen botoia.
+   Atzeko kolorea zuria da, ertza kentzen du, testua morea eta
+   lodia da, letra-tamaina ezartzen du eta kurtsorea botoi bihurtzen du. */
+.despbotoia {
+    background-color: white;
+    border: none;
+    color: #81005D;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+
+/* HOVER ETA FOCUS-WITHIN: Erabiltzailea menuaren gainean dagoenean
+   edo menuaren barruan fokua dagoenean, botoiaren kolorea aldatzen du,
+   azpimarra gehitzen du eta azpimarraren lodiera eta kokapena ezartzen ditu. */
+.desplegagarria:hover .despbotoia,
+.desplegagarria:focus-within .despbotoia {
+
+    color: #B3007E;
+	text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;          
+}
+
+
+/* DESPLEGAGARRI-MENUA: Menu desplegarriaren azpimenuko edukiontzia.
+   Hasieran ez da bistaratzen, kokapen absolutua du, atzeko kolore
+   zuria, gutxieneko zabalera, itzala, ertz biribilduak eta
+   z-index bidez beste elementuen aurrean agertzeko ordena ezartzen ditu. */
+.desplegagarri-menua {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 150px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+
+/* DESPLEGAGARRI-MENUKO A: Azpimenuko estekak.
+   Esteka bakoitza bloke gisa bistaratzen du, barneko tartea gehitzen du padding-ekin,
+   azpimarra kentzen du eta testuaren kolore morea ezartzen du. */
+.desplegagarri-menua a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #81005D;
+}
+
+
+/* HOVER: Erabiltzailea azpimenuko esteka baten gainean dagoenean,
+   estekaren atzeko kolorea aldatzen du, erabiltzaileak zein elementu
+   hautatzen ari den ikus dezan. */
+.desplegagarri-menua a:hover {
+    background-color: #f5e0ef;
+}
+
+
+/* HOVER: Erabiltzailea menu nagusiaren gainean dagoenean (hover, akzio bezala),
+   azpimenuko menua bistaratu egiten da (display: block). */
+.desplegagarria:hover .desplegagarri-menua {
+    display: block;
+}
+
+
+/* MEDIA QUERY: Pantailaren zabalera 600 pixel edo txikiagoa denean
+   aplikatzen diren estiloak. Mugikorretarako diseinua egokitzen du. */
+@media (max-width: 600px) {
+
+    /* MAIN: Eduki nagusiko elementuak zutabe batean antolatzen ditu,
+       bata bestearen azpian, pantaila txikietan. */
+    main {
+        flex-direction: column;
+    }
+
+    /* EDUKIA: Eduki nagusiaren eskuineko marjina kentzen du,
+       zutabe-antolaketan beharrezkoa ez delako. */
+    .edukia {
+        margin-right: 0;
+    }
+
+    /* NAV A: Nabigazio-estekak bloke gisa bistaratzen ditu,
+       bakoitza lerro batean, eta goiko eta beheko tartea ezartzen du. */
+    nav a {
+        display: block;
+        margin: 5px 0;
+    }
+}
