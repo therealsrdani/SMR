@@ -4,7 +4,7 @@
 
 # Inventario del jugador (lista)
 inventario = [
-    "poción", "antorcha","bombas","pistola","tanques","granadas","extintores","mangueras","palo","c4","revólver","rifle","fusil",
+    "poción","antorcha","bombas","pistola","tanques","granadas","extintores","mangueras","palo","c4","revólver","rifle","fusil",
     # TODO: Añade al menos 2 objetos iniciales como strings (ej: "poción", "antorcha")
 ]
 
@@ -21,20 +21,20 @@ jugador = {
 
 # Lista de enemigos disponibles. Cada enemigo es un diccionario
 enemigos = [
-    0 = {
+    {
         "nombre": "Raimon",
         "vida": 100,
-        "ataque": 20,
-    }
-    1 = {
+        "ataque": 20
+    },
+    {
         "nombre": "Ugaitz",
-        "vida": 50,
-        "ataque": 30,
-    }
-    2 = {
+        "vida": 1,
+        "ataque": 30
+    },
+    {
         "nombre": "Mario Ernesto Calixto",
         "vida": 10,
-        "ataque": 5,
+        "ataque": 5
     }
     # TODO: Añade al menos 2 enemigos como diccionarios con "nombre", "vida" y "ataque"
 ]
@@ -43,6 +43,8 @@ enemigos = [
 def mostrar_inventario():
     print("Inventario actual:")
     # TODO: Recorre la lista inventario e imprímela una línea por objeto: prueba a usar enumerate
+    for numero, objeto in enumerate(inventario):
+        print(f"{numero +1 }, {objeto}")
     print("--------------------------------")
 
 
@@ -59,7 +61,7 @@ def elegir_enemigo():
     print("Te encuentras con un enemigo...")
     # TODO: Devuelve el primer enemigo de la lista y quítalo de la lista usando pop()
     # Pista: enemigo = enemigos.pop(??)
-    enemigo.pop(1)
+    enemigo = enemigos.pop(1)
     return enemigo
 
 
@@ -80,6 +82,7 @@ def main():
     mostrar_inventario()
 
     enemigo = elegir_enemigo()
+    print(f"{enemigo['nombre']} con {enemigo['vida']}.")
     print(f"¡Aparece un {enemigo['nombre']} con {enemigo['vida']} puntos de vida!")
     combatir(enemigo)
 
