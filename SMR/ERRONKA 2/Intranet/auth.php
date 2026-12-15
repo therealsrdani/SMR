@@ -53,19 +53,8 @@ const authenticated = <?= $authenticated ? 'true' : 'false' ?>;
 const publicHome = "../Web 1.0/index.html";
 window.intranetUser = <?= json_encode($user, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
 
-if (window.self !== window.top) {
-  document.body.classList.add("embedded-page");
-}
-
 if (!authenticated) {
-  window.top.location.replace(publicHome);
-}
-
-if (authenticated && window.self !== window.top) {
-  window.parent.postMessage({
-    type: "intranet:page",
-    page: window.location.pathname.split("/").pop()
-  }, "*");
+  window.location.replace(publicHome);
 }
 
 if (authenticated && window.intranetUser) {

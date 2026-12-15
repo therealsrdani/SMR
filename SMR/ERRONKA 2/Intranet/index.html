@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#91A9D6">
@@ -9,8 +12,35 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="main-area">
-    <div class="page-content">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="Intranet, inicio">
+        <img class="brand-mark" src="img/logo.png" alt="">
+        <span>Pixie<small>ESPACIO DE EQUIPO</small></span>
+      </a>
+      <p class="nav-caption">MENÚ PRINCIPAL</p>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon">⌂</span>Inicio</a>
+        <a class="nav-link" href="solicitudes.html"><span class="nav-icon">＋</span>Solicitudes</a>
+        <a class="nav-link" href="mis-solicitudes.html"><span class="nav-icon">☷</span>Mis solicitudes</a>
+        <a class="nav-link" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
+        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
+        <a class="nav-link" href="productos.html"><span class="nav-icon">◇</span>Catálogo</a>
+        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
+        <a class="nav-link" href="equipo.html"><span class="nav-icon">♧</span>Equipo</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div>
+        <a class="logout-link" href="logout.php">Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="breadcrumb">PIXIE <span>/</span> STAFF PANEL</p><p class="topbar-date">Tu espacio privado de trabajo</p></div>
+        <div class="profile"><span class="status-dot"></span><img class="avatar" src="img/asd.webp" alt=""><span class="profile-name">Usuario<small>Rol</small></span></div>
+      </header>
+      <div class="page-content">
         <section class="welcome-banner">
           <div><p class="eyebrow">PIXIE CORPORATION STAFF PANEL</p><h1>¡Bienvenido/a, <span id="welcome-user-name"></span>!</h1><p>Espero que tengas un agradable y cómodo turno.</p></div>
           <span class="banner-decoration" aria-hidden="true">I</span>
@@ -55,8 +85,9 @@
         </section>
 
         <footer class="page-footer">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
-    </div>
-  </main>
+      </div>
+    </main>
+  </div>
   <script src="auth.php"></script>
 </body>
 </html>

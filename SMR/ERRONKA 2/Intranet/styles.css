@@ -38,27 +38,14 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
-.portal-shell {
-  display: grid;
-  min-height: 100vh;
-  grid-template-columns: 258px minmax(0, 1fr);
-  grid-template-rows: 76px minmax(0, 1fr);
-}
-
-.app-shell:not(.portal-shell) {
+.app-shell {
   display: grid;
   min-height: 100vh;
   grid-template-columns: 258px minmax(0, 1fr);
 }
 
-.portal-shell .sidebar { grid-column: 1; grid-row: 1 / 3; }
-.portal-shell .topbar { grid-column: 2; grid-row: 1; }
-.portal-shell .main-area { grid-column: 2; grid-row: 2; min-width: 0; min-height: 0; overflow: hidden; }
-.app-shell:not(.portal-shell) > .sidebar { grid-column: 1; grid-row: 1; }
-.app-shell:not(.portal-shell) > .main-area { grid-column: 2; min-width: 0; }
-.portal-content { width: 100%; height: 100%; min-height: 0; border: 0; background: var(--paper); }
-.embedded-page .sidebar, .embedded-page .topbar { display: none; }
-.embedded-page .main-area { min-height: 100vh; }
+.app-shell > .sidebar { grid-column: 1; }
+.app-shell > .main-area { grid-column: 2; min-width: 0; }
 
 .sidebar {
   position: sticky;
@@ -257,8 +244,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .guest-preview-notice { margin: 12px 0; padding: 10px 12px; border-left: 3px solid var(--primary); background: var(--soft); font-size: 13px; }
 .document-viewer-content { height: min(70vh, 720px); margin-top: 14px; overflow: auto; background: var(--paper); }
 .document-viewer-content.document-viewer-guest { height: min(35vh, 360px); overflow: hidden; }
-.document-pdf-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--white); }
-.document-pdf-frame.guest-pdf-preview { height: 70vh; pointer-events: none; }
+.document-pdf-preview { display: block; width: 100%; height: 100%; border: 0; background: var(--white); }
+.document-pdf-preview.guest-pdf-preview { height: 70vh; pointer-events: none; }
 .document-text-preview { min-height: 100%; padding: 24px; background: var(--white); color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
 .document-preview-error { font-family: "Segoe UI", Arial, sans-serif; }
 
@@ -383,12 +370,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 760px) {
-  .portal-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 68px minmax(0, 1fr); }
-  .portal-shell .sidebar, .app-shell:not(.portal-shell) > .sidebar { position: relative; grid-column: 1; grid-row: auto; width: 100%; min-width: 0; height: auto; min-height: 0; flex-direction: row; align-items: center; gap: 10px; padding: 10px 14px; overflow: visible; border-right: 0; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-violet), var(--accent-magenta)) 1; }
-  .portal-shell .topbar { grid-column: 1; grid-row: 2; }
-  .portal-shell .main-area { grid-column: 1; grid-row: 3; }
-  .app-shell:not(.portal-shell) { grid-template-columns: minmax(0, 1fr); }
-  .app-shell:not(.portal-shell) > .main-area { grid-column: 1; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .app-shell > .sidebar { position: relative; grid-column: 1; grid-row: auto; width: 100%; min-width: 0; height: auto; min-height: 0; flex-direction: row; align-items: center; gap: 10px; padding: 10px 14px; overflow: visible; border-right: 0; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-violet), var(--accent-magenta)) 1; }
+  .app-shell > .main-area { grid-column: 1; }
   .brand { padding: 6px; border: 0; background: transparent; }
   .brand small, .nav-caption, .sidebar-help { display: none; }
   .side-nav { order: 3; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 4px; }

@@ -386,7 +386,9 @@ if ($previewId !== null && $previewId !== false) {
             <?php if ($previewError !== ''): ?>
               <p class="document-preview-error"><?= document_escape($previewError) ?></p>
             <?php elseif ($previewDocument['tipo_mime'] === 'application/pdf'): ?>
-              <iframe class="document-pdf-frame<?= $role === 'guest' ? ' guest-pdf-preview' : '' ?>" src="documento.php?modo=preview&amp;id=<?= (int) $previewDocument['id'] ?>" title="Previsualización de <?= document_escape((string) $previewDocument['titulo']) ?>"></iframe>
+              <object class="document-pdf-preview<?= $role === 'guest' ? ' guest-pdf-preview' : '' ?>" data="documento.php?modo=preview&amp;id=<?= (int) $previewDocument['id'] ?>" type="application/pdf" aria-label="Previsualización de <?= document_escape((string) $previewDocument['titulo']) ?>">
+                <p>No se pudo mostrar el PDF aquí. <a href="documento.php?modo=preview&amp;id=<?= (int) $previewDocument['id'] ?>">Abrir el documento</a>.</p>
+              </object>
             <?php else: ?>
               <article class="document-text-preview"><?= document_escape($previewText !== '' ? $previewText : 'Este documento no contiene texto que se pueda previsualizar.') ?></article>
             <?php endif; ?>

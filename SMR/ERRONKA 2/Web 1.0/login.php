@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     if (!is_string($username) || !is_string($password)) {
-        header('Location: content.html?login_error=1#acceso', true, 303);
+        header('Location: acceso.html?login_error=1', true, 303);
         exit;
     }
 
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario = $resultado->fetch_assoc();
 
     if (!$usuario || !password_verify($password, $usuario['password'])) {
-        header('Location: content.html?login_error=1#acceso', true, 303);
+        header('Location: acceso.html?login_error=1', true, 303);
         exit;
     }
 
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['nombre'] = $usuario['nombre'];
     $_SESSION['rol'] = $usuario['rol'];
 
-    header('Location: ../Intranet/portal.html', true, 303);
+    header('Location: ../Intranet/index.html', true, 303);
     exit;
 }
 
@@ -60,21 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 header('Content-Type: application/javascript; charset=utf-8');
 ?>
-const sections = document.querySelectorAll(".site-content section");
-const sectionIds = new Set(Array.from(sections, (section) => section.id));
-
-function showCurrentSection() {
-  const requestedSection = window.location.hash.slice(1);
-  const activeSection = sectionIds.has(requestedSection) ? requestedSection : "inicio";
-
-  sections.forEach((section) => {
-    section.hidden = section.id !== activeSection;
-  });
-}
-
-showCurrentSection();
-window.addEventListener("hashchange", showCurrentSection);
-
 const loginMessage = document.querySelector("#login-message");
 
 if (loginMessage && new URLSearchParams(window.location.search).has("login_error")) {

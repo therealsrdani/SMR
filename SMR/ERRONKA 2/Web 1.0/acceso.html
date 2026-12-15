@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#91A9D6">
+  <title>Acceso de empleados | Pixie</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="portal-page">
+  <header class="site-header">
+    <img class="brand-mark" src="img/logo.png" alt="">
+    <span class="brand-name">Pixie<small>Sistemas ligeros, ideas grandes</small></span>
+  </header>
+
+  <nav class="site-navigation" aria-label="Navegación principal">
+    <a href="index.html">Home</a>
+    <a href="proyecto.html">Nuestro Proyecto</a>
+    <a href="equipo.html">Equipo</a>
+    <a href="contacto.html">Contáctanos</a>
+    <a href="acceso.html" aria-current="page">Identifícate</a>
+  </nav>
+
+  <main class="content-page">
+    <div class="site-content">
+      <section class="employee-access" id="acceso" aria-labelledby="access-title">
+        <h1 id="access-title">ACCESO DE EMPLEADOS</h1>
+        <p>Introduce tu usuario y contraseña para entrar en el espacio privado de la empresa.</p>
+        <form id="login-form" action="login.php" method="post">
+          <div class="login-field">
+            <label for="username">Usuario</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="login-field">
+            <label for="password">Contraseña</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="login-button" type="submit">Acceder</button>
+          <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">Pixie © 2026. Todos los derechos reservados.</footer>
+  <script src="login.php"></script>
+</body>
+</html>

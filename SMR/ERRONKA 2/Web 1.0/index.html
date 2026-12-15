@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#91A9D6">
@@ -9,12 +12,28 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="portal-page">
-  <iframe class="navigation-frame" src="navigation.html" title="Navegación principal"></iframe>
+  <header class="site-header">
+    <img class="brand-mark" src="img/logo.png" alt="">
+    <span class="brand-name">Pixie<small>Sistemas ligeros, ideas grandes</small></span>
+  </header>
 
-  <iframe class="header-frame" src="header.html" title="Cabecera del portal"></iframe>
+  <nav class="site-navigation" aria-label="Navegación principal">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="proyecto.html">Nuestro Proyecto</a>
+    <a href="equipo.html">Equipo</a>
+    <a href="contacto.html">Contáctanos</a>
+    <a href="acceso.html">Identifícate</a>
+  </nav>
 
-  <iframe class="content-frame" src="content.html" name="contenido" title="Contenido principal"></iframe>
+  <main class="content-page">
+    <div class="site-content">
+      <section id="inicio" aria-labelledby="home-title">
+        <h1 id="home-title">PORTAL DE EMPRESA</h1>
+        <p>Bienvenido/a al portal de Pixie. Desde el menú principal puedes consultar la información del proyecto, conocer al equipo o acceder al área de empleados.</p>
+      </section>
+    </div>
+  </main>
 
-  <iframe class="footer-frame" src="footer.html" title="Pie de página"></iframe>
+  <footer class="site-footer">Pixie © 2026. Todos los derechos reservados.</footer>
 </body>
 </html>

@@ -6,7 +6,7 @@ DESCRIPCION
 Aplicacion interna de demostracion para consultar avisos, horarios y productos,
 y para tramitar solicitudes de vacaciones o permisos. El acceso comienza en
 ../Web 1.0/index.html. Tras iniciar sesion correctamente, login.php abre
-portal.html.
+index.html.
 
 REQUISITOS Y ARRANQUE
 ---------------------
@@ -42,13 +42,16 @@ necesarios. No ejecutes una migracion sin revisar antes el estado de la base.
 
 PAGINAS Y FUNCIONES
 -------------------
-- portal.html: marco con navegacion lateral, encabezado y contenido incrustado.
-- index.html: tablón de anuncios y accesos rapidos; contiene textos de ejemplo.
+- index.html: inicio con navegacion lateral, encabezado, tablón de anuncios y
+  accesos rapidos; contiene textos de ejemplo.
+- portal.html: redirige al inicio para mantener compatibilidad con enlaces
+  anteriores.
 - solicitudes.html: formulario para enviar solicitudes de ausencia.
 - mis-solicitudes.html: historial, estado y conversacion de las solicitudes
   propias.
-- respuestas.php y respuestas.html: panel de solicitudes para el rol Director,
-  con resumen, graficos, lista y gestion del estado y los mensajes.
+- respuestas.html: panel de solicitudes para el rol Director, con resumen,
+  graficos, lista y gestion del estado y los mensajes. respuestas.php mantiene
+  un acceso protegido compatible con enlaces anteriores.
 - horarios.html: consulta y gestion de horarios por equipo.
 - productos.html: catalogo con busqueda y gestion de productos. Las imagenes
   se seleccionan desde el dispositivo y se guardan en Intranet/uploads/productos;
@@ -56,8 +59,8 @@ PAGINAS Y FUNCIONES
   base de datos para que todos los usuarios de la misma instalacion vean la
   misma imagen. En despliegues con varios servidores, esa carpeta debe ser un
   almacenamiento compartido y persistente.
-- documentacion.html: apartado de documentación integrado en la navegación del
-  portal. documentacion.js carga la vista y documentacion.php gestiona los
+- documentacion.html: apartado de documentación con la misma navegación y
+  encabezado que el resto de páginas. documentacion.js carga la vista y documentacion.php gestiona los
   datos y acciones de la biblioteca de documentos PDF, DOCX, ODT y ODS. Solo Admin
   puede subir o eliminar; los archivos se almacenan fuera del directorio web
   en kalvex-private-documents (junto al directorio publico) y se sirven mediante
@@ -69,8 +72,8 @@ PAGINAS Y FUNCIONES
 - equipo.html: presentacion del equipo fundador y espacios para inversores,
   promotores y colaboradores.
 - styles.css: estilos compartidos de las paginas de la intranet.
-- auth.php, app.php y portal.php: sirven JavaScript de la aplicacion y conectan
-  las acciones de la interfaz con PHP.
+- auth.php y app.php: sirven JavaScript de la aplicacion y conectan las acciones
+  de la interfaz con PHP.
 - api.php: operaciones de datos y comprobaciones de permisos.
 - logout.php: cierra la sesion y vuelve al portal publico.
 

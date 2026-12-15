@@ -4,21 +4,16 @@ WEB 1.0 - PORTAL PUBLICO
 DESCRIPCION
 -----------
 Portal publico de Pixie. Presenta una pagina de inicio con secciones de
-informacion del proyecto y contacto, navegacion entre secciones y un formulario
+informacion del proyecto y contacto, navegacion entre paginas y un formulario
 de acceso para empleados que conduce a la intranet.
 
 ARCHIVOS PRINCIPALES
 --------------------
-- index.html: estructura general y marcos de cabecera, navegacion, contenido
-  y pie.
-- header.html: logotipo y nombre de la empresa.
-- navigation.html: enlaces que cambian la seccion mostrada en el contenido.
-- content.html: inicio, proyecto, contacto y formulario de acceso.
-- equipo.html: presentacion del equipo fundador y espacios para inversores,
-  promotores y colaboradores.
-- footer.html: pie del portal.
+- index.html, proyecto.html, contacto.html y acceso.html: paginas independientes
+  con cabecera, navegacion, contenido y pie compartidos.
+- equipo.html: presentacion del equipo con la misma cabecera, navegacion y pie.
 - login.php: valida las credenciales contra la tabla usuarios y sirve tambien
-  el JavaScript utilizado por el contenido.
+  el JavaScript utilizado por el formulario de acceso.
 - img/: logotipos y otros recursos graficos.
 
 REQUISITOS Y ARRANQUE
@@ -46,17 +41,11 @@ La conexion a la base de datos esta definida en login.php: por defecto usa
 localhost, usuario root, contrasena vacia y base empresa. Cambia esos valores
 para ajustarlos a tu entorno.
 
-Modifica los textos de content.html para completar la informacion real de la
+Modifica los textos de las paginas para completar la informacion real de la
 empresa. Cambia los recursos en img/ si quieres usar otros logotipos o imagenes.
 En equipo.html puedes actualizar los perfiles y completar las URLs de la red
-de apoyo.
-La navegacion entre secciones se realiza dentro del marco de contenido; el
-formulario de acceso se envia a login.php y, si las credenciales son validas,
-redirige a ../Intranet/portal.html.
-
-La pagina usa marcos HTML para organizar sus partes. Si cambias los nombres o
-la ubicacion de los archivos, actualiza tambien las rutas de index.html,
-navigation.html y login.php.
+de apoyo. El formulario de acceso de acceso.html se envia a login.php y, si las
+credenciales son validas, redirige a ../Intranet/index.html.
 
 Para una descripcion del proyecto completo y de la intranet, consulta
 ../README.txt e ../Intranet/README.txt.
