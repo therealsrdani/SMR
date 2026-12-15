@@ -3,7 +3,7 @@ WEB 1.0 - PORTAL PUBLICO
 
 DESCRIPCION
 -----------
-Portal publico de Kalvex. Presenta una pagina de inicio con secciones de
+Portal publico de Pixie. Presenta una pagina de inicio con secciones de
 informacion del proyecto y contacto, navegacion entre secciones y un formulario
 de acceso para empleados que conduce a la intranet.
 
@@ -27,7 +27,7 @@ Para usar el portal completo, incluido el acceso de empleados, sirve el
 proyecto con un servidor web que ejecute PHP. El formulario consulta MySQL o
 MariaDB; no funciona abriendo index.html directamente con file://.
 
-Desde la carpeta ERRONKA 2 puedes arrancar el servidor de desarrollo de PHP:
+Desde la carpeta ERRONKA 3 puedes arrancar el servidor de desarrollo de PHP:
 
   php -S localhost:8000
 
