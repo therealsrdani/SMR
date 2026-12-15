@@ -318,79 +318,79 @@ if ($previewId !== null && $previewId !== false) {
 }
 
 ?>
-<div class="page-content">
-        <section class="page-intro"><p class="eyebrow">CENTRO DE DOCUMENTACIÓN</p><h1>Documentación</h1><p>Esta es la documentación oficial. Para poder descargarla deberás ser empleado, de lo contrario solo podrás visualizar parcialmente el contenido.</p></section>
-        <?php if ($successMessage !== ''): ?><p class="form-message"><?= document_escape($successMessage) ?></p><?php endif; ?>
-        <?php if ($errorMessage !== ''): ?><p class="form-message" role="alert"><?= document_escape($errorMessage) ?></p><?php endif; ?>
-        <section class="documents-toolbar" aria-label="Acciones de documentación">
-          <p class="catalog-count"><?= count($documents) ?> <?= count($documents) === 1 ? 'documento' : 'documentos' ?></p>
-          <?php if ($permissions['upload_documents']): ?><a class="button button-primary" href="#formulario-documento">Subir documento</a><?php endif; ?>
+<div class="contenido-pagina">
+        <section class="introduccion-pagina"><p class="antetitulo">CENTRO DE DOCUMENTACIÓN</p><h1>Documentación</h1><p>Esta es la documentación oficial. Para poder descargarla deberás ser empleado, de lo contrario solo podrás visualizar parcialmente el contenido.</p></section>
+        <?php if ($successMessage !== ''): ?><p class="mensaje-formulario"><?= document_escape($successMessage) ?></p><?php endif; ?>
+        <?php if ($errorMessage !== ''): ?><p class="mensaje-formulario" role="alert"><?= document_escape($errorMessage) ?></p><?php endif; ?>
+        <section class="barra-documentos" aria-label="Acciones de documentación">
+          <p class="cantidad-catalogo"><?= count($documents) ?> <?= count($documents) === 1 ? 'documento' : 'documentos' ?></p>
+          <?php if ($permissions['upload_documents']): ?><a class="boton boton-principal" href="#formulario-documento">Subir documento</a><?php endif; ?>
         </section>
         <?php if ($permissions['upload_documents']): ?>
-          <form id="formulario-documento" class="management-form" action="documentacion.php" method="post" enctype="multipart/form-data">
+          <form id="formulario-documento" class="formulario-gestion" action="documentacion.php" method="post" enctype="multipart/form-data">
             <h2>Subir documentación</h2>
             <input type="hidden" name="csrf-token" value="<?= document_escape($csrfToken) ?>">
             <input type="hidden" name="action" value="upload">
-            <div class="management-fields">
-              <label class="field">Título<input name="titulo" maxlength="150" required></label>
-              <label class="field">Categoría<input name="categoria" maxlength="100" placeholder="Guías, políticas, procedimientos..."></label>
-              <label class="field document-description-field">Descripción<textarea name="descripcion" rows="3" maxlength="5000"></textarea></label>
-              <label class="field document-file-field">Archivo<input name="archivo" type="file" accept=".pdf,.docx,.odt,.ods,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet" required><small>PDF, DOCX, ODT u ODS; máximo 20 MB.</small></label>
+            <div class="campos-gestion">
+              <label class="campo">Título<input name="titulo" maxlength="150" required></label>
+              <label class="campo">Categoría<input name="categoria" maxlength="100" placeholder="Guías, políticas, procedimientos..."></label>
+              <label class="campo campo-descripcion-documento">Descripción<textarea name="descripcion" rows="3" maxlength="5000"></textarea></label>
+              <label class="campo campo-archivo-documento">Archivo<input name="archivo" type="file" accept=".pdf,.docx,.odt,.ods,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet" required><small>PDF, DOCX, ODT u ODS; máximo 20 MB.</small></label>
             </div>
-            <div class="form-actions"><span></span><button class="button button-primary" type="submit">Publicar documento</button></div>
+            <div class="acciones-formulario"><span></span><button class="boton boton-principal" type="submit">Publicar documento</button></div>
           </form>
         <?php endif; ?>
-        <section class="document-grid" aria-label="Documentos disponibles">
-          <?php if ($documents === []): ?><p class="empty-state">No hay documentos disponibles.</p><?php endif; ?>
+        <section class="rejilla-documentos" aria-label="Documentos disponibles">
+          <?php if ($documents === []): ?><p class="estado-vacio">No hay documentos disponibles.</p><?php endif; ?>
           <?php foreach ($documents as $document): ?>
             <?php
               $extension = strtoupper(pathinfo((string) $document['nombre_archivo'], PATHINFO_EXTENSION));
             ?>
-            <article class="document-card">
-              <div class="document-card-heading"><span class="document-file-type" aria-hidden="true"><?= document_escape($extension) ?></span><h2><?= document_escape((string) $document['titulo']) ?></h2></div>
-              <p class="document-description"><?= document_escape((string) ($document['descripcion'] ?: 'Sin descripción.')) ?></p>
-              <p class="document-metadata"><?= document_escape((string) ($document['categoria'] ?: 'General')) ?> · Subido por <?= document_escape((string) $document['subido_por']) ?> · <?= document_escape(document_date((string) $document['creado_en'])) ?></p>
-              <div class="document-actions">
-                <a class="button button-secondary" href="documentacion.html?preview=<?= (int) $document['id'] ?>#vista-previa">Previsualizar</a>
-                <?php if ($permissions['download_documents']): ?><a class="button button-primary" href="documento.php?modo=download&amp;id=<?= (int) $document['id'] ?>">Descargar</a><?php endif; ?>
+            <article class="tarjeta-documento">
+              <div class="encabezado-tarjeta-documento"><span class="tipo-archivo-documento" aria-hidden="true"><?= document_escape($extension) ?></span><h2><?= document_escape((string) $document['titulo']) ?></h2></div>
+              <p class="descripcion-documento"><?= document_escape((string) ($document['descripcion'] ?: 'Sin descripción.')) ?></p>
+              <p class="metadatos-documento"><?= document_escape((string) ($document['categoria'] ?: 'General')) ?> · Subido por <?= document_escape((string) $document['subido_por']) ?> · <?= document_escape(document_date((string) $document['creado_en'])) ?></p>
+              <div class="acciones-documento">
+                <a class="boton boton-secundario" href="documentacion.html?preview=<?= (int) $document['id'] ?>#vista-previa">Previsualizar</a>
+                <?php if ($permissions['download_documents']): ?><a class="boton boton-principal" href="documento.php?modo=download&amp;id=<?= (int) $document['id'] ?>">Descargar</a><?php endif; ?>
                 <?php if ($permissions['delete_documents']): ?>
                   <form action="documentacion.php" method="post">
                     <input type="hidden" name="csrf-token" value="<?= document_escape($csrfToken) ?>">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="<?= (int) $document['id'] ?>">
-                    <button class="button button-danger" type="submit">Eliminar</button>
+                    <button class="boton boton-peligro" type="submit">Eliminar</button>
                   </form>
                 <?php endif; ?>
               </div>
             </article>
           <?php endforeach; ?>
         </section>
-        <footer class="page-footer">Kalvex <span>Documentación interna</span></footer>
+        <footer class="pie-pagina">Kalvex <span>Documentación interna</span></footer>
 </div>
 
   <?php if ($previewId !== null && $previewId !== false): ?>
-    <section class="document-viewer-overlay" id="vista-previa" aria-label="Previsualización del documento">
-      <div class="document-viewer">
-        <header class="document-viewer-header">
+    <section class="superposicion-visor" id="vista-previa" aria-label="Previsualización del documento">
+      <div class="visor-documento">
+        <header class="encabezado-visor">
           <div>
             <h2><?= document_escape((string) ($previewDocument['titulo'] ?? 'Previsualización')) ?></h2>
             <p><?= document_escape((string) ($previewDocument['descripcion'] ?? '')) ?></p>
           </div>
-          <a class="button button-secondary" href="documentacion.html">Cerrar</a>
+          <a class="boton boton-secundario" href="documentacion.html">Cerrar</a>
         </header>
         <?php if ($previewDocument === null): ?>
-          <p class="document-preview-error"><?= document_escape($previewError) ?></p>
+          <p class="error-vista-previa"><?= document_escape($previewError) ?></p>
         <?php else: ?>
-          <?php if (!$permissions['download_documents']): ?><p class="guest-preview-notice">Como Guest solo puedes consultar una parte de este documento. Para leerlo completo, solicita acceso como empleado.</p><?php endif; ?>
-          <div class="document-viewer-content<?= $role === 'guest' && $previewDocument['tipo_mime'] === 'application/pdf' ? ' document-viewer-guest' : '' ?>">
+          <?php if (!$permissions['download_documents']): ?><p class="aviso-vista-previa-invitado">Como Guest solo puedes consultar una parte de este documento. Para leerlo completo, solicita acceso como empleado.</p><?php endif; ?>
+          <div class="contenido-visor<?= $role === 'guest' && $previewDocument['tipo_mime'] === 'application/pdf' ? ' document-viewer-guest' : '' ?>">
             <?php if ($previewError !== ''): ?>
-              <p class="document-preview-error"><?= document_escape($previewError) ?></p>
+              <p class="error-vista-previa"><?= document_escape($previewError) ?></p>
             <?php elseif ($previewDocument['tipo_mime'] === 'application/pdf'): ?>
-              <object class="document-pdf-preview<?= $role === 'guest' ? ' guest-pdf-preview' : '' ?>" data="documento.php?modo=preview&amp;id=<?= (int) $previewDocument['id'] ?>" type="application/pdf" aria-label="Previsualización de <?= document_escape((string) $previewDocument['titulo']) ?>">
+              <object class="vista-previa-pdf<?= $role === 'guest' ? ' guest-pdf-preview' : '' ?>" data="documento.php?modo=preview&amp;id=<?= (int) $previewDocument['id'] ?>" type="application/pdf" aria-label="Previsualización de <?= document_escape((string) $previewDocument['titulo']) ?>">
                 <p>No se pudo mostrar el PDF aquí. <a href="documento.php?modo=preview&amp;id=<?= (int) $previewDocument['id'] ?>">Abrir el documento</a>.</p>
               </object>
             <?php else: ?>
-              <article class="document-text-preview"><?= document_escape($previewText !== '' ? $previewText : 'Este documento no contiene texto que se pueda previsualizar.') ?></article>
+              <article class="vista-previa-texto"><?= document_escape($previewText !== '' ? $previewText : 'Este documento no contiene texto que se pueda previsualizar.') ?></article>
             <?php endif; ?>
           </div>
         <?php endif; ?>

@@ -11,13 +11,13 @@
   <title>Acceso de empleados | Pixie</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="portal-page">
-  <header class="site-header">
-    <img class="brand-mark" src="img/logo.png" alt="">
-    <span class="brand-name">Pixie<small>Sistemas ligeros, ideas grandes</small></span>
+<body class="pag-portal">
+  <header class="cabecera">
+    <img class="marca" src="img/logo.png" alt="">
+    <span class="marca-nombre">Pixie<small>Sistemas ligeros, ideas grandes</small></span>
   </header>
 
-  <nav class="site-navigation" aria-label="Navegación principal">
+  <nav class="navegador" aria-label="Navegación principal">
     <a href="index.html">Home</a>
     <a href="proyecto.html">Nuestro Proyecto</a>
     <a href="equipo.html">Equipo</a>
@@ -25,28 +25,28 @@
     <a href="acceso.html" aria-current="page">Identifícate</a>
   </nav>
 
-  <main class="content-page">
-    <div class="site-content">
-      <section class="employee-access" id="acceso" aria-labelledby="access-title">
-        <h1 id="access-title">ACCESO DE EMPLEADOS</h1>
+  <main class="pag-contenido">
+    <div class="contenido-sitio">
+      <section class="acceso-empleados" id="acceso" aria-labelledby="titulo-acceso">
+        <h1 id="titulo-acceso">ACCESO DE EMPLEADOS</h1>
         <p>Introduce tu usuario y contraseña para entrar en el espacio privado de la empresa.</p>
-        <form id="login-form" action="login.php" method="post">
-          <div class="login-field">
-            <label for="username">Usuario</label>
-            <input id="username" name="username" type="text" autocomplete="username" required>
+        <form id="formulario-acceso" action="login.php" method="post">
+          <div class="campo-acceso">
+            <label for="nombre-usuario">Usuario</label>
+            <input id="nombre-usuario" name="username" type="text" autocomplete="username" required>
           </div>
-          <div class="login-field">
-            <label for="password">Contraseña</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <div class="campo-acceso">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="password" type="password" autocomplete="current-password" required>
           </div>
-          <button class="login-button" type="submit">Acceder</button>
-          <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+          <button class="boton-acceso" type="submit">Acceder</button>
+          <p id="mensaje-acceso" class="mensaje-acceso" role="status" aria-live="polite"></p>
         </form>
       </section>
     </div>
   </main>
 
-  <footer class="site-footer">Pixie © 2026. Todos los derechos reservados.</footer>
+  <footer class="pie-pag">Pixie © 2026. Todos los derechos reservados.</footer>
   <script src="login.php"></script>
 </body>
 </html>

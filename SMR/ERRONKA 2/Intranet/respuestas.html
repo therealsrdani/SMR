@@ -12,53 +12,53 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="Intranet, inicio"><img class="brand-mark" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
-      <p class="nav-caption">MENÚ PRINCIPAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Inicio</a>
-        <a class="nav-link" href="solicitudes.html"><span class="nav-icon">＋</span>Solicitudes</a>
-        <a class="nav-link" href="mis-solicitudes.html"><span class="nav-icon">☷</span>Mis solicitudes</a>
-        <a class="nav-link active" href="respuestas.html" aria-current="page" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
-        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
-        <a class="nav-link" href="productos.html"><span class="nav-icon">◇</span>Catálogo</a>
-        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
-        <a class="nav-link" href="equipo.html"><span class="nav-icon">♧</span>Equipo</a>
+  <div class="marco-aplicacion">
+    <aside class="barra-lateral">
+      <a class="enlace-marca" href="index.html" aria-label="Intranet, inicio"><img class="icono-marca" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
+      <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
+      <nav class="menu-lateral" aria-label="Navegación principal">
+        <a class="enlace-menu" href="index.html"><span class="icono-menu">⌂</span>Inicio</a>
+        <a class="enlace-menu" href="solicitudes.html"><span class="icono-menu">＋</span>Solicitudes</a>
+        <a class="enlace-menu" href="mis-solicitudes.html"><span class="icono-menu">☷</span>Mis solicitudes</a>
+        <a class="enlace-menu activo" href="respuestas.html" aria-current="page" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="icono-menu">▤</span>Respuestas</a>
+        <a class="enlace-menu" href="horarios.html"><span class="icono-menu">▦</span>Horarios</a>
+        <a class="enlace-menu" href="productos.html"><span class="icono-menu">◇</span>Catálogo</a>
+        <a class="enlace-menu" href="documentacion.html"><span class="icono-menu">▧</span>Documentación</a>
+        <a class="enlace-menu" href="equipo.html"><span class="icono-menu">♧</span>Equipo</a>
       </nav>
-      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="logout-link" href="logout.php">Cerrar sesión</a></div>
+      <div class="pie-barra-lateral"><div class="ayuda-barra-lateral"><span class="icono-ayuda">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="enlace-cerrar-sesion" href="logout.php">Cerrar sesión</a></div>
     </aside>
-    <main class="main-area">
-      <header class="topbar"><div><p class="breadcrumb">INTRANET <span>/</span> RESPUESTAS</p><p class="topbar-date">Panel privado de Dirección</p></div><div class="profile"><span class="status-dot"></span><span class="avatar">D</span><span class="profile-name">Director<small>Director</small></span></div></header>
-      <section id="responses-denied" class="access-denied" role="alert" hidden>
+    <main class="area-principal">
+      <header class="barra-superior"><div><p class="ruta-navegacion">INTRANET <span>/</span> RESPUESTAS</p><p class="fecha-barra-superior">Panel privado de Dirección</p></div><div class="perfil"><span class="indicador-estado"></span><span class="imagen-perfil">D</span><span class="nombre-perfil">Director<small>Director</small></span></div></header>
+      <section id="acceso-respuestas-denegado" class="acceso-denegado" role="alert" hidden>
         <p>ACCESO RESTRINGIDO</p>
         <h1>NO TIENES PERMISOS PARA ACCEDER</h1>
         <span>Esta sección está reservada a los roles autorizados para revisar solicitudes.</span>
       </section>
-      <div id="responses-content" class="page-content" hidden>
-        <section class="page-intro"><p class="eyebrow">GESTIÓN DE PERSONAS</p><h1>Respuestas del formulario</h1><p>Consulta de forma visual las solicitudes de vacaciones y permisos enviadas por el equipo.</p></section>
-        <p id="responses-message" class="form-message" role="status" aria-live="polite">Cargando las respuestas...</p>
-        <section class="response-metrics" aria-label="Resumen de solicitudes">
-          <article class="card response-metric"><span class="response-metric-icon">▤</span><div><p>Total de solicitudes</p><strong id="responses-total">—</strong></div></article>
-          <article class="card response-metric"><span class="response-metric-icon">◷</span><div><p>Este mes</p><strong id="responses-month">—</strong></div></article>
-          <article class="card response-metric"><span class="response-metric-icon">✦</span><div><p>Tipo más solicitado</p><strong id="responses-popular">—</strong></div></article>
+      <div id="contenido-respuestas" class="contenido-pagina" hidden>
+        <section class="introduccion-pagina"><p class="antetitulo">GESTIÓN DE PERSONAS</p><h1>Respuestas del formulario</h1><p>Consulta de forma visual las solicitudes de vacaciones y permisos enviadas por el equipo.</p></section>
+        <p id="mensaje-respuestas" class="mensaje-formulario" role="status" aria-live="polite">Cargando las respuestas...</p>
+        <section class="metricas-respuesta" aria-label="Resumen de solicitudes">
+          <article class="tarjeta metrica-respuesta"><span class="icono-metrica-respuesta">▤</span><div><p>Total de solicitudes</p><strong id="total-respuestas">—</strong></div></article>
+          <article class="tarjeta metrica-respuesta"><span class="icono-metrica-respuesta">◷</span><div><p>Este mes</p><strong id="respuestas-mes">—</strong></div></article>
+          <article class="tarjeta metrica-respuesta"><span class="icono-metrica-respuesta">✦</span><div><p>Tipo más solicitado</p><strong id="respuesta-mas-frecuente">—</strong></div></article>
         </section>
-        <section class="response-charts" aria-label="Gráficos de solicitudes">
-          <article class="card response-chart-card">
-            <div class="response-section-heading"><div><p class="eyebrow">DISTRIBUCIÓN</p><h2>Solicitudes por tipo</h2></div></div>
-            <div id="type-chart" class="bar-chart" aria-live="polite"></div>
+        <section class="graficos-respuesta" aria-label="Gráficos de solicitudes">
+          <article class="tarjeta tarjeta-graficos-respuesta">
+            <div class="encabezado-seccion-respuestas"><div><p class="antetitulo">DISTRIBUCIÓN</p><h2>Solicitudes por tipo</h2></div></div>
+            <div id="grafico-tipos" class="grafico-barras" aria-live="polite"></div>
           </article>
-          <article class="card response-chart-card">
-            <div class="response-section-heading"><div><p class="eyebrow">EVOLUCIÓN</p><h2>Últimos seis meses</h2></div></div>
-            <div id="month-chart" class="bar-chart" aria-live="polite"></div>
+          <article class="tarjeta tarjeta-graficos-respuesta">
+            <div class="encabezado-seccion-respuestas"><div><p class="antetitulo">EVOLUCIÓN</p><h2>Últimos seis meses</h2></div></div>
+            <div id="grafico-meses" class="grafico-barras" aria-live="polite"></div>
           </article>
         </section>
-        <section class="section-block" aria-labelledby="response-list-title">
-          <div class="section-heading"><div><p class="eyebrow">REGISTRO</p><h2 id="response-list-title">Solicitudes recibidas</h2></div><span class="muted" id="responses-count"></span></div>
-          <div id="response-list" class="response-list"></div>
-          <p id="responses-empty" class="card empty-state" hidden>Aún no hay solicitudes registradas.</p>
+        <section class="bloque-seccion" aria-labelledby="titulo-lista-respuestas">
+          <div class="encabezado-seccion"><div><p class="antetitulo">REGISTRO</p><h2 id="titulo-lista-respuestas">Solicitudes recibidas</h2></div><span class="texto-secundario" id="cantidad-respuestas"></span></div>
+          <div id="lista-respuestas" class="lista-respuestas"></div>
+          <p id="respuestas-vacias" class="tarjeta estado-vacio" hidden>Aún no hay solicitudes registradas.</p>
         </section>
-        <footer class="page-footer">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
+        <footer class="pie-pagina">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
       </div>
     </main>
   </div>

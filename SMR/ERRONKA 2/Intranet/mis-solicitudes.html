@@ -12,31 +12,31 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="Intranet, inicio"><img class="brand-mark" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
-      <p class="nav-caption">MENÚ PRINCIPAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Inicio</a>
-        <a class="nav-link" href="solicitudes.html"><span class="nav-icon">＋</span>Solicitudes</a>
-        <a class="nav-link active" href="mis-solicitudes.html" aria-current="page"><span class="nav-icon">☷</span>Mis solicitudes</a>
-        <a class="nav-link" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
-        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
-        <a class="nav-link" href="productos.html"><span class="nav-icon">◇</span>Catálogo</a>
-        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
-        <a class="nav-link" href="equipo.html"><span class="nav-icon">♧</span>Equipo</a>
+  <div class="marco-aplicacion">
+    <aside class="barra-lateral">
+      <a class="enlace-marca" href="index.html" aria-label="Intranet, inicio"><img class="icono-marca" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
+      <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
+      <nav class="menu-lateral" aria-label="Navegación principal">
+        <a class="enlace-menu" href="index.html"><span class="icono-menu">⌂</span>Inicio</a>
+        <a class="enlace-menu" href="solicitudes.html"><span class="icono-menu">＋</span>Solicitudes</a>
+        <a class="enlace-menu activo" href="mis-solicitudes.html" aria-current="page"><span class="icono-menu">☷</span>Mis solicitudes</a>
+        <a class="enlace-menu" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="icono-menu">▤</span>Respuestas</a>
+        <a class="enlace-menu" href="horarios.html"><span class="icono-menu">▦</span>Horarios</a>
+        <a class="enlace-menu" href="productos.html"><span class="icono-menu">◇</span>Catálogo</a>
+        <a class="enlace-menu" href="documentacion.html"><span class="icono-menu">▧</span>Documentación</a>
+        <a class="enlace-menu" href="equipo.html"><span class="icono-menu">♧</span>Equipo</a>
       </nav>
-      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="logout-link" href="logout.php">Cerrar sesión</a></div>
+      <div class="pie-barra-lateral"><div class="ayuda-barra-lateral"><span class="icono-ayuda">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="enlace-cerrar-sesion" href="logout.php">Cerrar sesión</a></div>
     </aside>
-    <main class="main-area">
-      <header class="topbar"><div><p class="breadcrumb">INTRANET <span>/</span> MIS SOLICITUDES</p><p class="topbar-date">Seguimiento de tus peticiones</p></div><div class="profile"><span class="status-dot"></span><span class="avatar">EM</span><span class="profile-name">Nombre del empleado<small>Empleado</small></span></div></header>
-      <div class="page-content">
-        <section class="page-intro"><p class="eyebrow">SEGUIMIENTO</p><h1>Mis solicitudes</h1><p>Consulta el estado de tus peticiones y las respuestas de Dirección. Mientras estén en revisión, puedes enviar mensajes.</p></section>
-        <div class="section-heading"><div><p class="eyebrow">TU HISTORIAL</p><h2>Solicitudes enviadas</h2></div><a class="button button-primary" href="solicitudes.html">＋ Nueva solicitud</a></div>
-        <p id="my-requests-message" class="form-message" role="status" aria-live="polite">Cargando tus solicitudes...</p>
-        <div id="my-requests-list" class="response-list"></div>
-        <p id="my-requests-empty" class="card empty-state" hidden>Aún no has enviado ninguna solicitud.</p>
-        <footer class="page-footer">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
+    <main class="area-principal">
+      <header class="barra-superior"><div><p class="ruta-navegacion">INTRANET <span>/</span> MIS SOLICITUDES</p><p class="fecha-barra-superior">Seguimiento de tus peticiones</p></div><div class="perfil"><span class="indicador-estado"></span><span class="imagen-perfil">EM</span><span class="nombre-perfil">Nombre del empleado<small>Empleado</small></span></div></header>
+      <div class="contenido-pagina">
+        <section class="introduccion-pagina"><p class="antetitulo">SEGUIMIENTO</p><h1>Mis solicitudes</h1><p>Consulta el estado de tus peticiones y las respuestas de Dirección. Mientras estén en revisión, puedes enviar mensajes.</p></section>
+        <div class="encabezado-seccion"><div><p class="antetitulo">TU HISTORIAL</p><h2>Solicitudes enviadas</h2></div><a class="boton boton-principal" href="solicitudes.html">＋ Nueva solicitud</a></div>
+        <p id="mensaje-mis-solicitudes" class="mensaje-formulario" role="status" aria-live="polite">Cargando tus solicitudes...</p>
+        <div id="lista-mis-solicitudes" class="lista-respuestas"></div>
+        <p id="mis-solicitudes-vacio" class="tarjeta estado-vacio" hidden>Aún no has enviado ninguna solicitud.</p>
+        <footer class="pie-pagina">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
       </div>
     </main>
   </div>

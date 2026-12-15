@@ -59,22 +59,22 @@ if (!authenticated) {
 
 if (authenticated && window.intranetUser) {
   const { name, role, roleKey } = window.intranetUser;
-  const welcomeName = document.querySelector("#welcome-user-name");
+  const welcomeName = document.querySelector("#nombre-bienvenida");
   if (welcomeName) {
     welcomeName.textContent = name;
   }
 
   const roleAliases = roleKey === "director ejecutivo" ? ["director"] : [];
-  const responsesContent = document.querySelector("#responses-content");
-  const responsesDenied = document.querySelector("#responses-denied");
+  const responsesContent = document.querySelector("#contenido-respuestas");
+  const responsesDenied = document.querySelector("#acceso-respuestas-denegado");
   if (responsesContent && responsesDenied) {
     responsesContent.hidden = !window.intranetUser.canViewAllRequests;
     responsesDenied.hidden = window.intranetUser.canViewAllRequests;
   }
 
-  document.querySelectorAll(".profile").forEach((profile) => {
-    const nameElement = profile.querySelector(".profile-name");
-    const avatar = profile.querySelector(".avatar");
+  document.querySelectorAll(".perfil").forEach((profile) => {
+    const nameElement = profile.querySelector(".nombre-perfil");
+    const avatar = profile.querySelector(".imagen-perfil");
     if (nameElement) {
       const roleElement = nameElement.querySelector("small");
       nameElement.firstChild.textContent = name;

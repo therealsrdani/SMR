@@ -12,79 +12,79 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="Intranet, inicio">
-        <img class="brand-mark" src="img/logo.png" alt="">
+  <div class="marco-aplicacion">
+    <aside class="barra-lateral">
+      <a class="enlace-marca" href="index.html" aria-label="Intranet, inicio">
+        <img class="icono-marca" src="img/logo.png" alt="">
         <span>Pixie<small>ESPACIO DE EQUIPO</small></span>
       </a>
-      <p class="nav-caption">MENÚ PRINCIPAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon">⌂</span>Inicio</a>
-        <a class="nav-link" href="solicitudes.html"><span class="nav-icon">＋</span>Solicitudes</a>
-        <a class="nav-link" href="mis-solicitudes.html"><span class="nav-icon">☷</span>Mis solicitudes</a>
-        <a class="nav-link" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
-        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
-        <a class="nav-link" href="productos.html"><span class="nav-icon">◇</span>Catálogo</a>
-        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
-        <a class="nav-link" href="equipo.html"><span class="nav-icon">♧</span>Equipo</a>
+      <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
+      <nav class="menu-lateral" aria-label="Navegación principal">
+        <a class="enlace-menu activo" href="index.html" aria-current="page"><span class="icono-menu">⌂</span>Inicio</a>
+        <a class="enlace-menu" href="solicitudes.html"><span class="icono-menu">＋</span>Solicitudes</a>
+        <a class="enlace-menu" href="mis-solicitudes.html"><span class="icono-menu">☷</span>Mis solicitudes</a>
+        <a class="enlace-menu" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="icono-menu">▤</span>Respuestas</a>
+        <a class="enlace-menu" href="horarios.html"><span class="icono-menu">▦</span>Horarios</a>
+        <a class="enlace-menu" href="productos.html"><span class="icono-menu">◇</span>Catálogo</a>
+        <a class="enlace-menu" href="documentacion.html"><span class="icono-menu">▧</span>Documentación</a>
+        <a class="enlace-menu" href="equipo.html"><span class="icono-menu">♧</span>Equipo</a>
       </nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div>
-        <a class="logout-link" href="logout.php">Cerrar sesión</a>
+      <div class="pie-barra-lateral">
+        <div class="ayuda-barra-lateral"><span class="icono-ayuda">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div>
+        <a class="enlace-cerrar-sesion" href="logout.php">Cerrar sesión</a>
       </div>
     </aside>
 
-    <main class="main-area">
-      <header class="topbar">
-        <div><p class="breadcrumb">PIXIE <span>/</span> STAFF PANEL</p><p class="topbar-date">Tu espacio privado de trabajo</p></div>
-        <div class="profile"><span class="status-dot"></span><img class="avatar" src="img/asd.webp" alt=""><span class="profile-name">Usuario<small>Rol</small></span></div>
+    <main class="area-principal">
+      <header class="barra-superior">
+        <div><p class="ruta-navegacion">PIXIE <span>/</span> STAFF PANEL</p><p class="fecha-barra-superior">Tu espacio privado de trabajo</p></div>
+        <div class="perfil"><span class="indicador-estado"></span><img class="imagen-perfil" src="img/asd.webp" alt=""><span class="nombre-perfil">Usuario<small>Rol</small></span></div>
       </header>
-      <div class="page-content">
-        <section class="welcome-banner">
-          <div><p class="eyebrow">PIXIE CORPORATION STAFF PANEL</p><h1>¡Bienvenido/a, <span id="welcome-user-name"></span>!</h1><p>Espero que tengas un agradable y cómodo turno.</p></div>
-          <span class="banner-decoration" aria-hidden="true">I</span>
+      <div class="contenido-pagina">
+        <section class="banner-bienvenida">
+          <div><p class="antetitulo">PIXIE CORPORATION STAFF PANEL</p><h1>¡Bienvenido/a, <span id="nombre-bienvenida"></span>!</h1><p>Espero que tengas un agradable y cómodo turno.</p></div>
+          <span class="decoracion-banner" aria-hidden="true">I</span>
         </section>
 
-        <section class="section-block" aria-labelledby="news-title">
-          <div class="section-heading"><div><p class="eyebrow">NOVEDADES</p><h2 id="news-title">Comunicados</h2></div><span class="muted">Circulares generales</span></div>
-          <div class="news-grid">
-            <article class="card announcement announcement-featured">
-              <span class="tag tag-green">AVISO</span><p class="card-date">10/11/2026 · S. O.</p>
+        <section class="bloque-seccion" aria-labelledby="titulo-novedades">
+          <div class="encabezado-seccion"><div><p class="antetitulo">NOVEDADES</p><h2 id="titulo-novedades">Comunicados</h2></div><span class="texto-secundario">Circulares generales</span></div>
+          <div class="rejilla-novedades">
+            <article class="tarjeta aviso aviso-destacado">
+              <span class="etiqueta etiqueta-verde">AVISO</span><p class="fecha-tarjeta">10/11/2026 · S. O.</p>
               <h3>Actualización del sistema</h3>
               <p>Informamos que se ha realizado una actualización del sistema para que funcione correctamente.</p>
               <p>Además hemos implementado un servicio <strong>DHCP</strong> y <strong>DNS</strong> para mejorar la conectividad de la red.</p>
-              <span class="card-author"><img class="mini-avatar" src="img/mikel.jpeg" alt="">Mikel Martínez de Zuazo · Responsable de Sistemas</span>
+              <span class="autor-tarjeta"><img class="miniatura-perfil" src="img/mikel.jpeg" alt="">Mikel Martínez de Zuazo · Responsable de Sistemas</span>
             </article>
-            <article class="card announcement">
-              <span class="tag tag-blue">INFORMACIÓN</span><p class="card-date">10/11/2026 · RR. HH.</p>
+            <article class="tarjeta aviso">
+              <span class="etiqueta etiqueta-azul">INFORMACIÓN</span><p class="fecha-tarjeta">10/11/2026 · RR. HH.</p>
               <h3>Posibilidad de vacaciones</h3>
               <p>Ya está disponible la solicitud de vacaciones para el próximo año.</p>
               <p>Por favor, accede al formulario correspondiente para realizar tu solicitud.</p>
-              <span class="card-author"><img class="mini-avatar" src="img/ivan.jpeg" alt="">Iván Ramirez · Responsable de Recursos Humanos</span>
-              <a class="text-link" href="solicitudes.html">Ir a solicitudes <span aria-hidden="true">→</span></a>
+              <span class="autor-tarjeta"><img class="miniatura-perfil" src="img/ivan.jpeg" alt="">Iván Ramirez · Responsable de Recursos Humanos</span>
+              <a class="enlace-texto" href="solicitudes.html">Ir a solicitudes <span aria-hidden="true">→</span></a>
             </article>
-            <article class="card announcement">
-              <span class="tag tag-amber">RECORDATORIO</span><p class="card-date">10/11/2026 · RR. LL.</p>
+            <article class="tarjeta aviso">
+              <span class="etiqueta etiqueta-ambar">RECORDATORIO</span><p class="fecha-tarjeta">10/11/2026 · RR. LL.</p>
               <h3>Horarios de trabajo</h3>
               <p>Ya están disponibles los horarios de trabajo para el próximo mes.</p>
               <p>Por favor, consulta los horarios en el apartado correspondiente.</p>
-              <span class="card-author"><img class="mini-avatar" src="img/rai.jpg" alt="">Raimon Tortajada · Responsable de Relaciones Laborales</span>
-              <a class="text-link" href="horarios.html">Consultar horarios <span aria-hidden="true">→</span></a>
+              <span class="autor-tarjeta"><img class="miniatura-perfil" src="img/rai.jpg" alt="">Raimon Tortajada · Responsable de Relaciones Laborales</span>
+              <a class="enlace-texto" href="horarios.html">Consultar horarios <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </section>
 
-        <section class="section-block" aria-labelledby="shortcuts-title">
-          <div class="section-heading"><div><p class="eyebrow">A UN CLIC</p><h2 id="shortcuts-title">Accesos rápidos</h2></div></div>
-          <div class="quick-grid">
-            <a class="card quick-card" href="solicitudes.html"><span class="quick-icon icon-leaf">☼</span><span><strong>Solicitar vacaciones</strong><small>Vacaciones y permisos de ausencia</small></span><span class="quick-arrow">↗</span></a>
-            <a class="card quick-card" href="horarios.html"><span class="quick-icon icon-clock">◷</span><span><strong>Consultar horarios</strong><small>Jornada y turnos del equipo</small></span><span class="quick-arrow">↗</span></a>
-            <a class="card quick-card" href="productos.html"><span class="quick-icon icon-box">◇</span><span><strong>Ver catálogo</strong><small>Productos y precios Pixie</small></span><span class="quick-arrow">↗</span></a>
+        <section class="bloque-seccion" aria-labelledby="titulo-accesos-rapidos">
+          <div class="encabezado-seccion"><div><p class="antetitulo">A UN CLIC</p><h2 id="titulo-accesos-rapidos">Accesos rápidos</h2></div></div>
+          <div class="rejilla-accesos-rapidos">
+            <a class="tarjeta tarjeta-acceso-rapido" href="solicitudes.html"><span class="icono-acceso-rapido icono-hoja">☼</span><span><strong>Solicitar vacaciones</strong><small>Vacaciones y permisos de ausencia</small></span><span class="flecha-acceso">↗</span></a>
+            <a class="tarjeta tarjeta-acceso-rapido" href="horarios.html"><span class="icono-acceso-rapido icono-reloj">◷</span><span><strong>Consultar horarios</strong><small>Jornada y turnos del equipo</small></span><span class="flecha-acceso">↗</span></a>
+            <a class="tarjeta tarjeta-acceso-rapido" href="productos.html"><span class="icono-acceso-rapido caja-icono">◇</span><span><strong>Ver catálogo</strong><small>Productos y precios Pixie</small></span><span class="flecha-acceso">↗</span></a>
           </div>
         </section>
 
-        <footer class="page-footer">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
+        <footer class="pie-pagina">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
       </div>
     </main>
   </div>

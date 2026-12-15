@@ -12,117 +12,117 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="Intranet, inicio"><img class="brand-mark" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
-      <p class="nav-caption">MENÚ PRINCIPAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Inicio</a>
-        <a class="nav-link" href="solicitudes.html"><span class="nav-icon">＋</span>Solicitudes</a>
-        <a class="nav-link" href="mis-solicitudes.html"><span class="nav-icon">☷</span>Mis solicitudes</a>
-        <a class="nav-link" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
-        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
-        <a class="nav-link" href="productos.html"><span class="nav-icon">◇</span>Catálogo</a>
-        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
-        <a class="nav-link active" href="equipo.html" aria-current="page"><span class="nav-icon">♧</span>Equipo</a>
+  <div class="marco-aplicacion">
+    <aside class="barra-lateral">
+      <a class="enlace-marca" href="index.html" aria-label="Intranet, inicio"><img class="icono-marca" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
+      <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
+      <nav class="menu-lateral" aria-label="Navegación principal">
+        <a class="enlace-menu" href="index.html"><span class="icono-menu">⌂</span>Inicio</a>
+        <a class="enlace-menu" href="solicitudes.html"><span class="icono-menu">＋</span>Solicitudes</a>
+        <a class="enlace-menu" href="mis-solicitudes.html"><span class="icono-menu">☷</span>Mis solicitudes</a>
+        <a class="enlace-menu" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="icono-menu">▤</span>Respuestas</a>
+        <a class="enlace-menu" href="horarios.html"><span class="icono-menu">▦</span>Horarios</a>
+        <a class="enlace-menu" href="productos.html"><span class="icono-menu">◇</span>Catálogo</a>
+        <a class="enlace-menu" href="documentacion.html"><span class="icono-menu">▧</span>Documentación</a>
+        <a class="enlace-menu activo" href="equipo.html" aria-current="page"><span class="icono-menu">♧</span>Equipo</a>
       </nav>
-      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="logout-link" href="logout.php">Cerrar sesión</a></div>
+      <div class="pie-barra-lateral"><div class="ayuda-barra-lateral"><span class="icono-ayuda">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="enlace-cerrar-sesion" href="logout.php">Cerrar sesión</a></div>
     </aside>
-    <main class="main-area">
-      <header class="topbar"><div><p class="breadcrumb">INTRANET <span>/</span> EQUIPO</p><p class="topbar-date">Personas que impulsan el proyecto</p></div><div class="profile"><span class="status-dot"></span><span class="avatar">EM</span><span class="profile-name">Usuario<small>Rol</small></span></div></header>
-      <div class="page-content">
-      <header class="team-intro">
-        <p class="eyebrow">KALVEX · PERSONAS</p>
+    <main class="area-principal">
+      <header class="barra-superior"><div><p class="ruta-navegacion">INTRANET <span>/</span> EQUIPO</p><p class="fecha-barra-superior">Personas que impulsan el proyecto</p></div><div class="perfil"><span class="indicador-estado"></span><span class="imagen-perfil">EM</span><span class="nombre-perfil">Usuario<small>Rol</small></span></div></header>
+      <div class="contenido-pagina">
+      <header class="introduccion-equipo">
+        <p class="antetitulo">KALVEX · PERSONAS</p>
         <h1>Conoce al equipo</h1>
         <p>Las personas que impulsan el proyecto desde sus primeros pasos.</p>
       </header>
 
-      <section class="team-section" aria-labelledby="founders-title">
-        <h2 id="founders-title">C-Suite</h2>
-        <p class="team-description">La directiva de Kalvex, compuesta por las personas clave que lideran el proyecto.</p>
-        <div class="team-carousel-controls" role="group" aria-label="Controles del equipo fundador">
-          <button class="team-carousel-button" type="button" aria-label="Desplazar hacia la izquierda" data-scroll="prev">&#8249;</button>
-          <button class="team-carousel-button" type="button" aria-label="Desplazar hacia la derecha" data-scroll="next">&#8250;</button>
+      <section class="seccion-equipo" aria-labelledby="titulo-fundadores">
+        <h2 id="titulo-fundadores">C-Suite</h2>
+        <p class="descripcion-equipo">La directiva de Kalvex, compuesta por las personas clave que lideran el proyecto.</p>
+        <div class="controles-carrusel" role="group" aria-label="Controles del equipo fundador">
+          <button class="boton-carrusel" type="button" aria-label="Desplazar hacia la izquierda" data-scroll="prev">&#8249;</button>
+          <button class="boton-carrusel" type="button" aria-label="Desplazar hacia la derecha" data-scroll="next">&#8250;</button>
         </div>
-        <div class="team-grid" tabindex="0" role="region" aria-label="Equipo fundador">
-          <article class="team-card">
-            <img class="team-photo" src="img/dani_kalvex.png" alt="Daniel Ruiz Zalduendo">
-            <div class="team-card-content">
+        <div class="rejilla-equipo" tabindex="0" role="region" aria-label="Equipo fundador">
+          <article class="tarjeta-equipo">
+            <img class="foto-equipo" src="img/dani_kalvex.png" alt="Daniel Ruiz Zalduendo">
+            <div class="contenido-tarjeta-equipo">
               <h3>Daniel Ruiz Zalduendo</h3>
-              <p class="team-role">Fundación <strong>·</strong> Co-CEO</p>
+              <p class="rol-equipo">Fundación <strong>·</strong> Co-CEO</p>
             </div>
           </article>
-          <article class="team-card">
-            <img class="team-photo" src="img/xabi.jpg" alt="Ane Jimenez">
-            <div class="team-card-content">
+          <article class="tarjeta-equipo">
+            <img class="foto-equipo" src="img/xabi.jpg" alt="Ane Jimenez">
+            <div class="contenido-tarjeta-equipo">
               <h3>Ane Jimenez Agra</h3>
-              <p class="team-role">Fundación <strong>·</strong> CTO</p>
+              <p class="rol-equipo">Fundación <strong>·</strong> CTO</p>
             </div>
           </article>
-          <article class="team-card">
-            <img class="team-photo" src="img/eva_kalvex.png" alt="Eva García Marín">
-            <div class="team-card-content">
+          <article class="tarjeta-equipo">
+            <img class="foto-equipo" src="img/eva_kalvex.png" alt="Eva García Marín">
+            <div class="contenido-tarjeta-equipo">
               <h3>Eva García Marín</h3>
-              <p class="team-role">Fundación <strong>·</strong> Co-CEO</p>
+              <p class="rol-equipo">Fundación <strong>·</strong> Co-CEO</p>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="team-section" aria-labelledby="community-title">
-        <h2 id="community-title">Colaboradores Oficiales</h2>
-        <p class="team-description">Personas que brindan apoyo al proyecto de Kalvex.</p>
-        <div class="team-carousel-controls" role="group" aria-label="Controles de colaboradores">
-          <button class="team-carousel-button" type="button" aria-label="Desplazar hacia la izquierda" data-scroll="prev">&#8249;</button>
-          <button class="team-carousel-button" type="button" aria-label="Desplazar hacia la derecha" data-scroll="next">&#8250;</button>
+      <section class="seccion-equipo" aria-labelledby="titulo-colaboradores">
+        <h2 id="titulo-colaboradores">Colaboradores Oficiales</h2>
+        <p class="descripcion-equipo">Personas que brindan apoyo al proyecto de Kalvex.</p>
+        <div class="controles-carrusel" role="group" aria-label="Controles de colaboradores">
+          <button class="boton-carrusel" type="button" aria-label="Desplazar hacia la izquierda" data-scroll="prev">&#8249;</button>
+          <button class="boton-carrusel" type="button" aria-label="Desplazar hacia la derecha" data-scroll="next">&#8250;</button>
         </div>
-        <div class="team-grid" tabindex="0" role="region" aria-label="Colaboradores oficiales">
-          <article class="team-placeholder">
-            <img class="team-photo" src="img/ivan.jpeg" alt="Iván Ramirez">
-            <div class="team-card-content">
+        <div class="rejilla-equipo" tabindex="0" role="region" aria-label="Colaboradores oficiales">
+          <article class="tarjeta-colaborador">
+            <img class="foto-equipo" src="img/ivan.jpeg" alt="Iván Ramirez">
+            <div class="contenido-tarjeta-equipo">
               <h3>Iván Ramirez</h3>
-              <p class="team-role">Colaborador en prevención de riesgos laborales.</p>
+              <p class="rol-equipo">Colaborador en prevención de riesgos laborales.</p>
             </div>
           </article>
-          <article class="team-placeholder">
-            <img class="team-photo" src="img/mikel.jpeg" alt="Mikel Martinez de Zuazo">
-            <div class="team-card-content">
+          <article class="tarjeta-colaborador">
+            <img class="foto-equipo" src="img/mikel.jpeg" alt="Mikel Martinez de Zuazo">
+            <div class="contenido-tarjeta-equipo">
               <h3>Mikel Martinez de Zuazo</h3>
-              <p class="team-role">Miembro que proporcionó presupuesto para Sistemas.</p>
+              <p class="rol-equipo">Miembro que proporcionó presupuesto para Sistemas.</p>
             </div>
           </article>
-          <article class="team-placeholder">
-            <img class="team-photo" src="img/rai.jpg" alt="Raimon Tortajada">
-            <div class="team-card-content">
+          <article class="tarjeta-colaborador">
+            <img class="foto-equipo" src="img/rai.jpg" alt="Raimon Tortajada">
+            <div class="contenido-tarjeta-equipo">
               <h3>Raimon Tortajada</h3>
-              <p class="team-role">Miembro que proporcionó apoyo en la gestión del proyecto.</p>
+              <p class="rol-equipo">Miembro que proporcionó apoyo en la gestión del proyecto.</p>
             </div>
           </article>
-          <article class="team-placeholder">
-            <img class="team-photo" src="img/ugaitz3.png" alt="Ugaitz Naya">
-            <div class="team-card-content">
-              <h3>Ugaitz Naya</h3>
-              <p class="team-role">Miembro que proporcionó apoyo en la gestión del proyecto.</p>
+          <article class="tarjeta-colaborador">
+            <img class="foto-equipo" src="img/ugaitz3.png" alt="Ugaitz Naya">
+            <div class="contenido-tarjeta-equipo">
+              <h3>Ekaitz Martinez</h3>
+              <p class="rol-equipo">Miembro que proporcionó apoyo en la gestión del proyecto.</p>
             </div>
           </article>
-          <article class="team-placeholder">
-            <img class="team-photo" src="img/Josu.jpeg" alt="Josu Lopez">
-            <div class="team-card-content">
+          <article class="tarjeta-colaborador">
+            <img class="foto-equipo" src="img/Josu.jpeg" alt="Josu Lopez">
+            <div class="contenido-tarjeta-equipo">
               <h3>Josu Lopez</h3>
-              <p class="team-role">Miembro que proporcionó apoyo en la gestión del proyecto.</p>
+              <p class="rol-equipo">Miembro que proporcionó apoyo en la gestión del proyecto.</p>
             </div>
           </article>
         </div>
       </section>
 
-      <footer class="page-footer">Kalvex <span>© 2026. Todos los derechos reservados.</span></footer>
+      <footer class="pie-pagina">Kalvex <span>© 2026. Todos los derechos reservados.</span></footer>
     </div>
     </main>
   </div>
   <script>
-    document.querySelectorAll(".team-section").forEach((section) => {
-      const carousel = section.querySelector(".team-grid");
-      const buttons = section.querySelectorAll(".team-carousel-button");
+    document.querySelectorAll(".seccion-equipo").forEach((section) => {
+      const carousel = section.querySelector(".rejilla-equipo");
+      const buttons = section.querySelectorAll(".boton-carrusel");
       let isDragging = false;
       let startX = 0;
       let startScrollLeft = 0;
@@ -151,7 +151,7 @@
         isDragging = true;
         startX = event.clientX;
         startScrollLeft = carousel.scrollLeft;
-        carousel.classList.add("is-dragging");
+        carousel.classList.add("arrastrando");
         carousel.setPointerCapture(event.pointerId);
       });
       carousel.addEventListener("pointermove", (event) => {
@@ -160,7 +160,7 @@
       });
       const stopDragging = () => {
         isDragging = false;
-        carousel.classList.remove("is-dragging");
+        carousel.classList.remove("arrastrando");
       };
       carousel.addEventListener("pointerup", stopDragging);
       carousel.addEventListener("pointercancel", stopDragging);

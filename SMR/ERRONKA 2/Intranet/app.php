@@ -84,15 +84,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 header('Content-Type: application/javascript; charset=utf-8');
 ?>
-const leaveForm = document.querySelector("#leave-form");
+const leaveForm = document.querySelector("#formulario-solicitud");
 
 if (leaveForm) {
   if (!window.intranetUser?.canCreateRequests) {
     leaveForm.hidden = true;
   } else {
-    const startDate = document.querySelector("#start-date");
-    const endDate = document.querySelector("#end-date");
-    const message = document.querySelector("#request-message");
+    const startDate = document.querySelector("#fecha-inicio");
+    const endDate = document.querySelector("#fecha-fin");
+    const message = document.querySelector("#mensaje-solicitud");
     const csrfInput = document.createElement("input");
     csrfInput.type = "hidden";
     csrfInput.name = "csrf-token";
@@ -129,47 +129,47 @@ function formatRequestDate(value) {
 
 function createRequestCard(item, permissions = {}) {
   const card = document.createElement("article");
-  card.className = "card response-card";
+  card.className = "tarjeta tarjeta-respuesta";
   const heading = document.createElement("div");
-  heading.className = "response-card-heading";
+  heading.className = "encabezado-tarjeta-respuesta";
   const title = document.createElement("h3");
   title.textContent = item.usuario;
   const tags = document.createElement("div");
-  tags.className = "request-tags";
+  tags.className = "etiquetas-solicitud";
   const type = document.createElement("span");
-  type.className = "tag tag-green";
+  type.className = "etiqueta etiqueta-verde";
   type.textContent = item.tipo;
   const status = document.createElement("span");
-  status.className = `tag request-status status-${item.estado}`;
+  status.className = `etiqueta estado-solicitud estado-${item.estado}`;
   status.textContent = requestStatusLabels[item.estado] || item.estado;
   tags.append(type, status);
   heading.append(title, tags);
 
   const dates = document.createElement("p");
-  dates.className = "response-dates";
+  dates.className = "fechas-respuesta";
   dates.textContent = `${formatRequestDate(item.fecha_inicio)} – ${formatRequestDate(item.fecha_fin)}`;
   const comments = document.createElement("p");
-  comments.className = "response-comments";
+  comments.className = "comentarios-respuesta";
   comments.textContent = item.comentarios || "Sin comentarios adicionales.";
   const submitted = document.createElement("small");
-  submitted.className = "response-submitted";
+  submitted.className = "fecha-envio-respuesta";
   submitted.textContent = `Enviada ${new Date(item.creada_en.replace(" ", "T")).toLocaleString("es")}`;
   card.append(heading, dates, comments, submitted);
 
   const messages = document.createElement("div");
-  messages.className = "request-messages";
+  messages.className = "mensajes-solicitud";
   const messagesTitle = document.createElement("h4");
   messagesTitle.textContent = "Conversación";
   messages.append(messagesTitle);
   if (!item.mensajes.length) {
     const emptyMessages = document.createElement("p");
-    emptyMessages.className = "request-no-messages";
+    emptyMessages.className = "sin-mensajes-solicitud";
     emptyMessages.textContent = "Todavía no hay respuestas.";
     messages.append(emptyMessages);
   } else {
     item.mensajes.forEach((entry) => {
       const message = document.createElement("article");
-      message.className = "request-message";
+      message.className = "mensaje-solicitud";
       const messageHeading = document.createElement("strong");
       messageHeading.textContent = `${entry.autor} · ${entry.rol}`;
       const content = document.createElement("p");
@@ -184,7 +184,7 @@ function createRequestCard(item, permissions = {}) {
 
   if (permissions.canChangeStatus && item.estado !== "cerrada") {
     const button = document.createElement("button");
-    button.className = "button button-secondary request-state-button";
+    button.className = "boton boton-secundario boton-estado-solicitud";
     button.type = "button";
     button.dataset.requestStatus = item.estado === "enviada" ? "en_revision" : "cerrada";
     button.dataset.requestId = item.id;
@@ -194,7 +194,7 @@ function createRequestCard(item, permissions = {}) {
 
   if (item.estado === "en_revision" && permissions.canReply) {
     const form = document.createElement("form");
-    form.className = "request-message-form";
+    form.className = "formulario-mensaje-solicitud";
     form.dataset.requestId = item.id;
     const label = document.createElement("label");
     label.textContent = permissions.replyLabel || "Enviar un mensaje";
@@ -205,7 +205,7 @@ function createRequestCard(item, permissions = {}) {
     textarea.required = true;
     textarea.placeholder = "Escribe tu mensaje...";
     const submit = document.createElement("button");
-    submit.className = "button button-primary";
+    submit.className = "boton boton-principal";
     submit.type = "submit";
     submit.textContent = "Enviar mensaje";
     form.append(label, textarea, submit);
@@ -216,7 +216,7 @@ function createRequestCard(item, permissions = {}) {
 
 function setupRequestActions(container, messageElement, refresh) {
   container.addEventListener("submit", async (event) => {
-    const form = event.target.closest(".request-message-form");
+    const form = event.target.closest(".formulario-mensaje-solicitud");
     if (!form) return;
     event.preventDefault();
     const formData = new FormData(form);
@@ -259,11 +259,11 @@ async function postRequestAction(data, messageElement, refresh) {
   }
 }
 
-const myRequestsList = document.querySelector("#my-requests-list");
+const myRequestsList = document.querySelector("#lista-mis-solicitudes");
 
 if (myRequestsList) {
-  const message = document.querySelector("#my-requests-message");
-  const emptyState = document.querySelector("#my-requests-empty");
+  const message = document.querySelector("#mensaje-mis-solicitudes");
+  const emptyState = document.querySelector("#mis-solicitudes-vacio");
   const renderMyRequests = async () => {
     try {
       const response = await fetch("api.php?resource=solicitudes&scope=mine");
@@ -285,30 +285,30 @@ if (myRequestsList) {
   renderMyRequests();
 }
 
-const responseList = document.querySelector("#response-list");
+const responseList = document.querySelector("#lista-respuestas");
 
 if (responseList && window.intranetUser?.canViewAllRequests) {
-  const message = document.querySelector("#responses-message");
-  const typeChart = document.querySelector("#type-chart");
-  const monthChart = document.querySelector("#month-chart");
-  const emptyState = document.querySelector("#responses-empty");
+  const message = document.querySelector("#mensaje-respuestas");
+  const typeChart = document.querySelector("#grafico-tipos");
+  const monthChart = document.querySelector("#grafico-meses");
+  const emptyState = document.querySelector("#respuestas-vacias");
   const monthLabels = new Intl.DateTimeFormat("es", { month: "short" });
   const createBar = (label, count, maximum) => {
     const row = document.createElement("div");
-    row.className = "bar-chart-row";
+    row.className = "fila-grafico";
     const heading = document.createElement("div");
-    heading.className = "bar-chart-heading";
+    heading.className = "encabezado-grafico";
     const name = document.createElement("span");
     name.textContent = label;
     const value = document.createElement("strong");
     value.textContent = String(count);
     heading.append(name, value);
     const track = document.createElement("div");
-    track.className = "bar-chart-track";
+    track.className = "pista-grafico";
     track.setAttribute("role", "img");
     track.setAttribute("aria-label", `${label}: ${count}`);
     const bar = document.createElement("span");
-    bar.className = "bar-chart-bar";
+    bar.className = "barra-grafico";
     bar.style.setProperty("--bar-size", `${maximum ? Math.max(4, count / maximum * 100) : 0}%`);
     track.append(bar);
     row.append(heading, track);
@@ -322,11 +322,11 @@ if (responseList && window.intranetUser?.canViewAllRequests) {
     const currentMonthCount = items.filter((item) => item.creada_en.startsWith(currentMonth)).length;
     items.forEach((item) => typeCounts.set(item.tipo, (typeCounts.get(item.tipo) || 0) + 1));
 
-    document.querySelector("#responses-total").textContent = String(items.length);
-    document.querySelector("#responses-month").textContent = String(currentMonthCount);
+    document.querySelector("#total-respuestas").textContent = String(items.length);
+    document.querySelector("#respuestas-mes").textContent = String(currentMonthCount);
     const popularType = [...typeCounts.entries()].sort((first, second) => second[1] - first[1])[0];
-    document.querySelector("#responses-popular").textContent = popularType ? popularType[0] : "—";
-    document.querySelector("#responses-count").textContent = `${items.length} ${items.length === 1 ? "solicitud" : "solicitudes"}`;
+    document.querySelector("#respuesta-mas-frecuente").textContent = popularType ? popularType[0] : "—";
+    document.querySelector("#cantidad-respuestas").textContent = `${items.length} ${items.length === 1 ? "solicitud" : "solicitudes"}`;
 
     typeChart.replaceChildren();
     const sortedTypes = [...typeCounts.entries()].sort((first, second) => second[1] - first[1]);
@@ -386,15 +386,15 @@ if (responseList && window.intranetUser?.canViewAllRequests) {
     });
 }
 
-const productSearch = document.querySelector("#product-search");
+const productSearch = document.querySelector("#busqueda-productos");
 
 if (productSearch) {
-  const grid = document.querySelector("#product-grid");
-  const count = document.querySelector("#catalog-count");
-  const catalogMessage = document.querySelector("#catalog-message");
-  const emptyState = document.querySelector("#empty-state");
-  const form = document.querySelector("#product-form");
-  const formError = document.querySelector("#product-form-error");
+  const grid = document.querySelector("#rejilla-productos");
+  const count = document.querySelector("#cantidad-catalogo");
+  const catalogMessage = document.querySelector("#mensaje-catalogo");
+  const emptyState = document.querySelector("#estado-vacio");
+  const form = document.querySelector("#formulario-producto");
+  const formError = document.querySelector("#error-formulario-producto");
   const canUpdateProducts = Boolean(window.intranetUser?.canUpdateProducts);
   const canDeleteProducts = Boolean(window.intranetUser?.canDeleteProducts);
   let products = [];
@@ -402,7 +402,7 @@ if (productSearch) {
   const updateProductCount = () => {
     const query = productSearch.value.trim().toLocaleLowerCase("es");
     let visibleProducts = 0;
-    grid.querySelectorAll(".product-card").forEach((product) => {
+    grid.querySelectorAll(".tarjeta-producto").forEach((product) => {
       const matches = product.dataset.name.includes(query);
       product.hidden = !matches;
       visibleProducts += Number(matches);
@@ -415,47 +415,47 @@ if (productSearch) {
   };
 
   const renderProducts = () => {
-    grid.querySelectorAll(".product-card").forEach((card) => card.remove());
+    grid.querySelectorAll(".tarjeta-producto").forEach((card) => card.remove());
     products.forEach((product) => {
       const card = document.createElement("article");
-      card.className = "product-card";
+      card.className = "tarjeta-producto";
       card.dataset.name = product.nombre.toLocaleLowerCase("es");
 
       const imageContainer = document.createElement("div");
-      imageContainer.className = "product-image";
+      imageContainer.className = "imagen-producto";
       const image = document.createElement("img");
       const uploadedImage = /^uploads\/productos\/[a-f0-9]{32}\.(?:jpg|png|webp|gif)$/.test(product.imagen_url || "");
       image.src = uploadedImage ? product.imagen_url : "img/producto-placeholder.svg";
       image.alt = `Imagen de ${product.nombre}`;
       image.loading = "lazy";
       const category = document.createElement("span");
-      category.className = "product-category";
+      category.className = "categoria-producto";
       category.textContent = product.categoria;
       imageContainer.append(image, category);
 
       const info = document.createElement("div");
-      info.className = "product-info";
+      info.className = "informacion-producto";
       const title = document.createElement("h2");
       title.textContent = product.nombre;
       const description = document.createElement("p");
       description.textContent = product.descripcion;
       const bottom = document.createElement("div");
-      bottom.className = "product-bottom";
+      bottom.className = "pie-producto";
       const price = document.createElement("span");
-      price.className = "product-price";
+      price.className = "precio-producto";
       price.textContent = `${Number(product.precio).toFixed(2)} €`;
       const availability = document.createElement("span");
-      availability.className = "stock-label";
+      availability.className = "etiqueta-existencias";
       availability.textContent = product.disponibilidad;
       bottom.append(price, availability);
       info.append(title, description, bottom);
 
       if (canUpdateProducts || canDeleteProducts) {
         const actions = document.createElement("div");
-        actions.className = "management-actions";
+        actions.className = "acciones-gestion";
         if (canUpdateProducts) {
           const edit = document.createElement("button");
-          edit.className = "button button-secondary";
+          edit.className = "boton boton-secundario";
           edit.type = "button";
           edit.dataset.editProduct = product.id;
           edit.textContent = "Editar";
@@ -463,7 +463,7 @@ if (productSearch) {
         }
         if (canDeleteProducts) {
           const remove = document.createElement("button");
-          remove.className = "button button-danger";
+          remove.className = "boton boton-peligro";
           remove.type = "button";
           remove.dataset.deleteProduct = product.id;
           remove.textContent = "Borrar";
@@ -494,19 +494,19 @@ if (productSearch) {
 
   const resetProductForm = () => {
     form.reset();
-    document.querySelector("#product-id").value = "";
-    document.querySelector("#product-form-title").textContent = "Crear producto";
+    document.querySelector("#id-producto").value = "";
+    document.querySelector("#titulo-formulario-producto").textContent = "Crear producto";
     formError.textContent = "";
     form.hidden = true;
   };
 
-  document.querySelector("#new-product")?.addEventListener("click", () => {
+  document.querySelector("#nuevo-producto")?.addEventListener("click", () => {
     if (!window.intranetUser?.canCreateProducts) return;
     resetProductForm();
     form.hidden = false;
     form.querySelector('[name="nombre"]').focus();
   });
-  document.querySelector("#cancel-product")?.addEventListener("click", resetProductForm);
+  document.querySelector("#cancelar-producto")?.addEventListener("click", resetProductForm);
   productSearch.addEventListener("input", updateProductCount);
 
   grid.addEventListener("click", async (event) => {
@@ -516,8 +516,8 @@ if (productSearch) {
       const product = products.find((item) => String(item.id) === button.dataset.editProduct);
       if (!product) return;
       resetProductForm();
-      document.querySelector("#product-id").value = product.id;
-      document.querySelector("#product-form-title").textContent = "Editar producto";
+      document.querySelector("#id-producto").value = product.id;
+      document.querySelector("#titulo-formulario-producto").textContent = "Editar producto";
       Object.entries(product).forEach(([key, value]) => {
         const input = form.elements.namedItem(key);
         if (input) input.value = value;
@@ -533,7 +533,7 @@ if (productSearch) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const id = document.querySelector("#product-id").value;
+    const id = document.querySelector("#id-producto").value;
     const data = new FormData(form);
     if (id) data.set("id", id);
     const saved = await saveRecord("productos", id ? "update" : "create", data, formError, loadProducts);
@@ -575,13 +575,13 @@ async function saveRecord(resource, action, data, messageElement, refresh) {
   }
 }
 
-const scheduleList = document.querySelector("#schedule-list");
+const scheduleList = document.querySelector("#lista-horarios");
 
 if (scheduleList) {
-  const form = document.querySelector("#schedule-form");
-  const formError = document.querySelector("#schedule-form-error");
-  const message = document.querySelector("#schedule-message");
-  const emptyState = document.querySelector("#schedule-empty");
+  const form = document.querySelector("#formulario-horario");
+  const formError = document.querySelector("#error-formulario-horario");
+  const message = document.querySelector("#mensaje-horarios");
+  const emptyState = document.querySelector("#horarios-vacios");
   const canUpdateSchedules = Boolean(window.intranetUser?.canUpdateSchedules);
   const canDeleteSchedules = Boolean(window.intranetUser?.canDeleteSchedules);
   let schedules = [];
@@ -601,10 +601,10 @@ if (scheduleList) {
       });
       if (canUpdateSchedules || canDeleteSchedules) {
         const actions = document.createElement("td");
-        actions.className = "management-actions";
+        actions.className = "acciones-gestion";
         if (canUpdateSchedules) {
           const edit = document.createElement("button");
-          edit.className = "button button-secondary";
+          edit.className = "boton boton-secundario";
           edit.type = "button";
           edit.dataset.editSchedule = schedule.id;
           edit.textContent = "Editar";
@@ -612,7 +612,7 @@ if (scheduleList) {
         }
         if (canDeleteSchedules) {
           const remove = document.createElement("button");
-          remove.className = "button button-danger";
+          remove.className = "boton boton-peligro";
           remove.type = "button";
           remove.dataset.deleteSchedule = schedule.id;
           remove.textContent = "Borrar";
@@ -639,19 +639,19 @@ if (scheduleList) {
 
   const resetScheduleForm = () => {
     form.reset();
-    document.querySelector("#schedule-id").value = "";
-    document.querySelector("#schedule-form-title").textContent = "Añadir horario";
+    document.querySelector("#id-horario").value = "";
+    document.querySelector("#titulo-formulario-horario").textContent = "Añadir horario";
     formError.textContent = "";
     form.hidden = true;
   };
 
-  document.querySelector("#new-schedule")?.addEventListener("click", () => {
+  document.querySelector("#nuevo-horario")?.addEventListener("click", () => {
     if (!window.intranetUser?.canCreateSchedules) return;
     resetScheduleForm();
     form.hidden = false;
     form.querySelector('[name="equipo"]').focus();
   });
-  document.querySelector("#cancel-schedule")?.addEventListener("click", resetScheduleForm);
+  document.querySelector("#cancelar-horario")?.addEventListener("click", resetScheduleForm);
   scheduleList.addEventListener("click", async (event) => {
     const button = event.target.closest("button");
     if (!button) return;
@@ -659,8 +659,8 @@ if (scheduleList) {
       const schedule = schedules.find((item) => String(item.id) === button.dataset.editSchedule);
       if (!schedule) return;
       resetScheduleForm();
-      document.querySelector("#schedule-id").value = schedule.id;
-      document.querySelector("#schedule-form-title").textContent = "Editar horario";
+      document.querySelector("#id-horario").value = schedule.id;
+      document.querySelector("#titulo-formulario-horario").textContent = "Editar horario";
       Object.entries(schedule).forEach(([key, value]) => {
         const input = form.elements.namedItem(key);
         if (input) input.value = value;
@@ -677,7 +677,7 @@ if (scheduleList) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
-    const id = document.querySelector("#schedule-id").value;
+    const id = document.querySelector("#id-horario").value;
     const saved = await saveRecord("horarios", id ? "update" : "create", {
       ...data,
       ...(id ? { id: Number(id) } : {})

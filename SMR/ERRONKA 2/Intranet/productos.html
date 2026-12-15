@@ -12,48 +12,48 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="Intranet, inicio"><img class="brand-mark" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
-      <p class="nav-caption">MENÚ PRINCIPAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Inicio</a>
-        <a class="nav-link" href="solicitudes.html"><span class="nav-icon">＋</span>Solicitudes</a>
-        <a class="nav-link" href="mis-solicitudes.html"><span class="nav-icon">☷</span>Mis solicitudes</a>
-        <a class="nav-link" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
-        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
-        <a class="nav-link active" href="productos.html" aria-current="page"><span class="nav-icon">◇</span>Catálogo</a>
-        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
-        <a class="nav-link" href="equipo.html"><span class="nav-icon">♧</span>Equipo</a>
+  <div class="marco-aplicacion">
+    <aside class="barra-lateral">
+      <a class="enlace-marca" href="index.html" aria-label="Intranet, inicio"><img class="icono-marca" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
+      <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
+      <nav class="menu-lateral" aria-label="Navegación principal">
+        <a class="enlace-menu" href="index.html"><span class="icono-menu">⌂</span>Inicio</a>
+        <a class="enlace-menu" href="solicitudes.html"><span class="icono-menu">＋</span>Solicitudes</a>
+        <a class="enlace-menu" href="mis-solicitudes.html"><span class="icono-menu">☷</span>Mis solicitudes</a>
+        <a class="enlace-menu" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="icono-menu">▤</span>Respuestas</a>
+        <a class="enlace-menu" href="horarios.html"><span class="icono-menu">▦</span>Horarios</a>
+        <a class="enlace-menu activo" href="productos.html" aria-current="page"><span class="icono-menu">◇</span>Catálogo</a>
+        <a class="enlace-menu" href="documentacion.html"><span class="icono-menu">▧</span>Documentación</a>
+        <a class="enlace-menu" href="equipo.html"><span class="icono-menu">♧</span>Equipo</a>
       </nav>
-      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="logout-link" href="logout.php">Cerrar sesión</a></div>
+      <div class="pie-barra-lateral"><div class="ayuda-barra-lateral"><span class="icono-ayuda">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="enlace-cerrar-sesion" href="logout.php">Cerrar sesión</a></div>
     </aside>
-    <main class="main-area">
-      <header class="topbar"><div><p class="breadcrumb">INTRANET <span>/</span> CATÁLOGO</p><p class="topbar-date">Espacio privado para el equipo</p></div><div class="profile"><span class="status-dot"></span><span class="avatar">EM</span><span class="profile-name">Usuario<small>Rol</small></span></div></header>
-      <div class="page-content">
-        <section class="page-intro"><p class="eyebrow">CATÁLOGO INTERNO</p><h1>Productos y precios</h1><p>Consulta el catálogo de productos y sus precios. Admin, Director, Director Ejecutivo y Gerente pueden gestionarlo; Empleado puede crear y editar productos.</p></section>
-        <section class="catalog-toolbar" aria-label="Filtros del catálogo">
-          <div><p class="eyebrow">CATÁLOGO INTERNO</p><p class="catalog-count" id="catalog-count">Cargando productos...</p><button class="button button-primary" id="new-product" data-role-allow="Admin,Director,Director Ejecutivo,Gerente,Empleado" type="button">Crear producto</button><p id="catalog-message" class="form-message" role="status" aria-live="polite"></p></div>
-          <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Buscar producto</span><input id="product-search" type="search" placeholder="Buscar productos..." autocomplete="off"></label>
+    <main class="area-principal">
+      <header class="barra-superior"><div><p class="ruta-navegacion">INTRANET <span>/</span> CATÁLOGO</p><p class="fecha-barra-superior">Espacio privado para el equipo</p></div><div class="perfil"><span class="indicador-estado"></span><span class="imagen-perfil">EM</span><span class="nombre-perfil">Usuario<small>Rol</small></span></div></header>
+      <div class="contenido-pagina">
+        <section class="introduccion-pagina"><p class="antetitulo">CATÁLOGO INTERNO</p><h1>Productos y precios</h1><p>Consulta el catálogo de productos y sus precios. Admin, Director, Director Ejecutivo y Gerente pueden gestionarlo; Empleado puede crear y editar productos.</p></section>
+        <section class="barra-catalogo" aria-label="Filtros del catálogo">
+          <div><p class="antetitulo">CATÁLOGO INTERNO</p><p class="cantidad-catalogo" id="cantidad-catalogo">Cargando productos...</p><button class="boton boton-principal" id="nuevo-producto" data-role-allow="Admin,Director,Director Ejecutivo,Gerente,Empleado" type="button">Crear producto</button><p id="mensaje-catalogo" class="mensaje-formulario" role="status" aria-live="polite"></p></div>
+          <label class="caja-busqueda"><span aria-hidden="true">⌕</span><span class="visualmente-oculto">Buscar producto</span><input id="busqueda-productos" type="search" placeholder="Buscar productos..." autocomplete="off"></label>
         </section>
-        <form id="product-form" class="management-form" data-role-allow="Admin,Director,Director Ejecutivo,Gerente,Empleado" hidden>
-          <h2 id="product-form-title">Crear producto</h2>
-          <input id="product-id" type="hidden">
-          <div class="management-fields">
-            <label class="field">Nombre<input name="nombre" maxlength="150" required></label>
-            <label class="field">Categoría<input name="categoria" maxlength="100" required></label>
-            <label class="field">Precio (€)<input name="precio" type="number" min="0" max="99999999.99" step="0.01" required></label>
-            <label class="field">Disponibilidad<input name="disponibilidad" maxlength="100" required value="Disponible"></label>
-            <label class="field">Imagen del producto<input name="imagen" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>Elige una imagen de tu dispositivo (máximo 5 MB). Al editar, déjalo vacío para conservar la imagen actual.</small></label>
-            <label class="field">Descripción<textarea name="descripcion" rows="3" maxlength="5000"></textarea></label>
+        <form id="formulario-producto" class="formulario-gestion" data-role-allow="Admin,Director,Director Ejecutivo,Gerente,Empleado" hidden>
+          <h2 id="titulo-formulario-producto">Crear producto</h2>
+          <input id="id-producto" type="hidden">
+          <div class="campos-gestion">
+            <label class="campo">Nombre<input name="nombre" maxlength="150" required></label>
+            <label class="campo">Categoría<input name="categoria" maxlength="100" required></label>
+            <label class="campo">Precio (€)<input name="precio" type="number" min="0" max="99999999.99" step="0.01" required></label>
+            <label class="campo">Disponibilidad<input name="disponibilidad" maxlength="100" required value="Disponible"></label>
+            <label class="campo">Imagen del producto<input name="imagen" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>Elige una imagen de tu dispositivo (máximo 5 MB). Al editar, déjalo vacío para conservar la imagen actual.</small></label>
+            <label class="campo">Descripción<textarea name="descripcion" rows="3" maxlength="5000"></textarea></label>
           </div>
-          <div class="form-actions"><p id="product-form-error" class="form-message" role="alert"></p><button class="button button-primary" type="submit">Guardar producto</button><button class="button button-secondary" id="cancel-product" type="button">Cancelar</button></div>
+          <div class="acciones-formulario"><p id="error-formulario-producto" class="mensaje-formulario" role="alert"></p><button class="boton boton-principal" type="submit">Guardar producto</button><button class="boton boton-secundario" id="cancelar-producto" type="button">Cancelar</button></div>
         </form>
-        <section class="product-grid" id="product-grid" aria-label="Galería de productos">
-          <p class="empty-state" id="empty-state" hidden>No hay productos que coincidan con la búsqueda.</p>
+        <section class="rejilla-productos" id="rejilla-productos" aria-label="Galería de productos">
+          <p class="estado-vacio" id="estado-vacio" hidden>No hay productos que coincidan con la búsqueda.</p>
         </section>
-        <p class="catalog-note">A todo producto se le aplica el IVA del 21%.</p>
-        <footer class="page-footer">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
+        <p class="nota-catalogo">A todo producto se le aplica el IVA del 21%.</p>
+        <footer class="pie-pagina">Pixie <span>© 2026. Todos los derechos reservados.</span></footer>
       </div>
     </main>
   </div>

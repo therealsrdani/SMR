@@ -1,4 +1,4 @@
-const documentsContent = document.querySelector("#documents-content");
+const documentsContent = document.querySelector("#contenido-documentos");
 
 async function loadDocuments() {
   const query = new URLSearchParams(window.location.search);
@@ -18,7 +18,7 @@ async function loadDocuments() {
   } catch (error) {
     documentsContent.innerHTML = "";
     const message = document.createElement("p");
-    message.className = "form-message";
+    message.className = "mensaje-formulario";
     message.setAttribute("role", "alert");
     message.textContent = error instanceof Error
       ? error.message

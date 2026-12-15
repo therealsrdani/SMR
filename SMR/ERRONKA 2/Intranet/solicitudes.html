@@ -12,44 +12,44 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html" aria-label="Intranet, inicio"><img class="brand-mark" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
-      <p class="nav-caption">MENÚ PRINCIPAL</p>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Inicio</a>
-        <a class="nav-link active" href="solicitudes.html" aria-current="page"><span class="nav-icon">＋</span>Solicitudes</a>
-        <a class="nav-link" href="mis-solicitudes.html"><span class="nav-icon">☷</span>Mis solicitudes</a>
-        <a class="nav-link" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="nav-icon">▤</span>Respuestas</a>
-        <a class="nav-link" href="horarios.html"><span class="nav-icon">▦</span>Horarios</a>
-        <a class="nav-link" href="productos.html"><span class="nav-icon">◇</span>Catálogo</a>
-        <a class="nav-link" href="documentacion.html"><span class="nav-icon">▧</span>Documentación</a>
-        <a class="nav-link" href="equipo.html"><span class="nav-icon">♧</span>Equipo</a>
+  <div class="marco-aplicacion">
+    <aside class="barra-lateral">
+      <a class="enlace-marca" href="index.html" aria-label="Intranet, inicio"><img class="icono-marca" src="img/logo.png" alt=""><span>Pixie<small>ESPACIO DE EQUIPO</small></span></a>
+      <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
+      <nav class="menu-lateral" aria-label="Navegación principal">
+        <a class="enlace-menu" href="index.html"><span class="icono-menu">⌂</span>Inicio</a>
+        <a class="enlace-menu activo" href="solicitudes.html" aria-current="page"><span class="icono-menu">＋</span>Solicitudes</a>
+        <a class="enlace-menu" href="mis-solicitudes.html"><span class="icono-menu">☷</span>Mis solicitudes</a>
+        <a class="enlace-menu" href="respuestas.html" data-role-exact="admin,director,director ejecutivo,recursos humanos"><span class="icono-menu">▤</span>Respuestas</a>
+        <a class="enlace-menu" href="horarios.html"><span class="icono-menu">▦</span>Horarios</a>
+        <a class="enlace-menu" href="productos.html"><span class="icono-menu">◇</span>Catálogo</a>
+        <a class="enlace-menu" href="documentacion.html"><span class="icono-menu">▧</span>Documentación</a>
+        <a class="enlace-menu" href="equipo.html"><span class="icono-menu">♧</span>Equipo</a>
       </nav>
-      <div class="sidebar-bottom"><div class="sidebar-help"><span class="help-icon">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="logout-link" href="logout.php">Cerrar sesión</a></div>
+      <div class="pie-barra-lateral"><div class="ayuda-barra-lateral"><span class="icono-ayuda">?</span><span>¿Necesitas ayuda?<small>Contacta con RR. HH.</small></span></div><a class="enlace-cerrar-sesion" href="logout.php">Cerrar sesión</a></div>
     </aside>
-    <main class="main-area">
-      <header class="topbar"><div><p class="breadcrumb">INTRANET <span>/</span> SOLICITUDES</p><p class="topbar-date">Espacio privado para el equipo</p></div><div class="profile"><span class="status-dot"></span><span class="avatar">EM</span><span class="profile-name">Nombre del empleado<small>Empleado</small></span></div></header>
-      <div class="page-content">
-        <section class="page-intro"><p class="eyebrow">RECURSOS HUMANOS</p><h1>Solicitudes de ausencia</h1><p>Solicita vacaciones o permisos para que Recursos Humanos pueda revisar la petición.</p></section>
-        <div class="request-layout">
-          <section class="card form-card">
-            <div class="card-heading"><span class="form-icon">＋</span><div><h2>Nueva solicitud</h2><p>Completa los datos de tu petición.</p></div></div>
-            <form id="leave-form" class="leave-form" action="app.php" method="post" data-role-allow="Admin,Director,Director Ejecutivo,Gerente,Recursos Humanos,Empleado,Cliente">
-              <div class="field"><label for="request-type">Tipo de solicitud <span>*</span></label><select id="request-type" name="request-type" required><option value="">Selecciona una opción</option><option>Vacaciones</option><option>Asunto propio</option><option>Permiso retribuido</option><option>Otro permiso</option></select></div>
-              <div class="field-row"><div class="field"><label for="start-date">Fecha de inicio <span>*</span></label><input id="start-date" name="start-date" type="date" required></div><div class="field"><label for="end-date">Fecha de fin <span>*</span></label><input id="end-date" name="end-date" type="date" required></div></div>
-              <div class="field"><label for="comments">Comentarios <small>(opcional)</small></label><textarea id="comments" name="comments" rows="4" placeholder="Añade cualquier detalle que debamos conocer"></textarea></div>
-              <div class="form-actions"><p>Los campos marcados con <span>*</span> son obligatorios.</p><button class="button button-primary" type="submit">Enviar solicitud</button></div>
-              <p id="request-message" class="form-message" role="status" aria-live="polite"></p>
+    <main class="area-principal">
+      <header class="barra-superior"><div><p class="ruta-navegacion">INTRANET <span>/</span> SOLICITUDES</p><p class="fecha-barra-superior">Espacio privado para el equipo</p></div><div class="perfil"><span class="indicador-estado"></span><span class="imagen-perfil">EM</span><span class="nombre-perfil">Nombre del empleado<small>Empleado</small></span></div></header>
+      <div class="contenido-pagina">
+        <section class="introduccion-pagina"><p class="antetitulo">RECURSOS HUMANOS</p><h1>Solicitudes de ausencia</h1><p>Solicita vacaciones o permisos para que Recursos Humanos pueda revisar la petición.</p></section>
+        <div class="disposicion-solicitud">
+          <section class="tarjeta tarjeta-formulario">
+            <div class="encabezado-tarjeta"><span class="icono-formulario">＋</span><div><h2>Nueva solicitud</h2><p>Completa los datos de tu petición.</p></div></div>
+            <form id="formulario-solicitud" class="formulario-solicitud" action="app.php" method="post" data-role-allow="Admin,Director,Director Ejecutivo,Gerente,Recursos Humanos,Empleado,Cliente">
+              <div class="campo"><label for="tipo-solicitud">Tipo de solicitud <span>*</span></label><select id="tipo-solicitud" name="request-type" required><option value="">Selecciona una opción</option><option>Vacaciones</option><option>Asunto propio</option><option>Permiso retribuido</option><option>Otro permiso</option></select></div>
+              <div class="fila-campos"><div class="campo"><label for="fecha-inicio">Fecha de inicio <span>*</span></label><input id="fecha-inicio" name="start-date" type="date" required></div><div class="campo"><label for="fecha-fin">Fecha de fin <span>*</span></label><input id="fecha-fin" name="end-date" type="date" required></div></div>
+              <div class="campo"><label for="comentarios">Comentarios <small>(opcional)</small></label><textarea id="comentarios" name="comments" rows="4" placeholder="Añade cualquier detalle que debamos conocer"></textarea></div>
+              <div class="acciones-formulario"><p>Los campos marcados con <span>*</span> son obligatorios.</p><button class="boton boton-principal" type="submit">Enviar solicitud</button></div>
+              <p id="mensaje-solicitud" class="mensaje-formulario" role="status" aria-live="polite"></p>
             </form>
-            <p class="form-message" data-role-allow="Guest" hidden>Con el rol Guest puedes consultar la información, pero no enviar solicitudes.</p>
+            <p class="mensaje-formulario" data-role-allow="Guest" hidden>Con el rol Guest puedes consultar la información, pero no enviar solicitudes.</p>
           </section>
-          <aside class="request-aside">
-            <section class="card info-card"><span class="info-icon">i</span><h2>¿Qué ocurre después?</h2><ol class="steps"><li><span>Revisión</span><p>El departameneto de Recursos Humanos revisará la solicitud.</p></li><li><span>Disponibilidad</span><p>Se comprobará la disponibilidad con la persona responsable de tu sección.</p></li><li><span>Respuesta</span><p>Recibirás una respuesta por el canal habitual de comunicación o e-amil.</p></li></ol></section>
-            <section class="card balance-card"><p class="eyebrow">RECUERDA</p><h2>Planifica con tiempo</h2><p>Envía tu solicitud con una antelación de 15 días hábiles.</p></section>
+          <aside class="lateral-solicitud">
+            <section class="tarjeta tarjeta-informacion"><span class="icono-informacion">i</span><h2>¿Qué ocurre después?</h2><ol class="pasos"><li><span>Revisión</span><p>El departameneto de Recursos Humanos revisará la solicitud.</p></li><li><span>Disponibilidad</span><p>Se comprobará la disponibilidad con la persona responsable de tu sección.</p></li><li><span>Respuesta</span><p>Recibirás una respuesta por el canal habitual de comunicación o e-amil.</p></li></ol></section>
+            <section class="tarjeta tarjeta-saldo"><p class="antetitulo">RECUERDA</p><h2>Planifica con tiempo</h2><p>Envía tu solicitud con una antelación de 15 días hábiles.</p></section>
           </aside>
         </div>
-        <footer class="page-footer">Pixie · Intranet <span>© 2026. Todos los derechos reservados.</span></footer>
+        <footer class="pie-pagina">Pixie · Intranet <span>© 2026. Todos los derechos reservados.</span></footer>
       </div>
     </main>
   </div>

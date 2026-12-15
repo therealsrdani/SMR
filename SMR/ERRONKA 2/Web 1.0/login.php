@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 header('Content-Type: application/javascript; charset=utf-8');
 ?>
-const loginMessage = document.querySelector("#login-message");
+const loginMessage = document.querySelector("#mensaje-acceso");
 
 if (loginMessage && new URLSearchParams(window.location.search).has("login_error")) {
   loginMessage.textContent = "Usuario o contraseña incorrectos.";
