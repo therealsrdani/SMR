@@ -1,4 +1,4 @@
-USE empresa;
+USE pixie;
 
 CREATE TABLE IF NOT EXISTS solicitudes_ausencia (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

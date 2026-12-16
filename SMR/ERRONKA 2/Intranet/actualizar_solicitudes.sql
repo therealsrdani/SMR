@@ -1,4 +1,4 @@
-USE empresa;
+USE pixie;
 
 ALTER TABLE solicitudes_ausencia
     ADD COLUMN estado ENUM('enviada', 'en_revision', 'cerrada') NOT NULL DEFAULT 'enviada',

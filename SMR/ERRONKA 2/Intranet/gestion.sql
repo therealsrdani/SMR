@@ -1,4 +1,4 @@
-USE empresa;
+USE pixie;
 
 CREATE TABLE IF NOT EXISTS productos (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
