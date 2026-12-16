@@ -47,10 +47,20 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .navegador a:hover, .navegador a:focus-visible { outline: none; transform: translateY(-2px); border-color: #ffffff24; background: linear-gradient(110deg, #2868d7, #7739cf); color: var(--white); box-shadow: 0 6px 18px #090f2c75; }
 .navegador a[aria-current="page"] { border-color: #ffffff24; background: linear-gradient(110deg, #2868d7, #7739cf); color: var(--white); box-shadow: 0 6px 18px #090f2c75; }
 .navegador a:focus-visible { box-shadow: 0 0 0 2px var(--accent-cyan), 0 6px 18px #090f2c75; }
+.menu-desplegable { position: relative; }
+.menu-desplegable summary { display: flex; align-items: center; gap: 5px; padding: 9px 14px; border: 1px solid transparent; border-radius: 999px; color: #d3dcf4; cursor: pointer; font-size: 13px; font-weight: 600; list-style: none; transition: color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.menu-desplegable summary::-webkit-details-marker { display: none; }
+.menu-desplegable summary span { transition: transform 180ms ease; }
+.menu-desplegable[open] summary span { transform: rotate(180deg); }
+.menu-desplegable summary:hover, .menu-desplegable summary:focus-visible, .menu-desplegable[open] summary { outline: none; border-color: #ffffff24; background: linear-gradient(110deg, #2868d7, #7739cf); color: var(--white); box-shadow: 0 6px 18px #090f2c75; }
+.submenu { position: absolute; z-index: 20; top: calc(100% + 10px); left: 50%; width: 210px; padding: 7px; transform: translateX(-50%); border: 1px solid #ffffff24; border-radius: 10px; background: #171e43; box-shadow: 0 14px 30px #090f2c75; }
+.submenu a { display: block; width: 100%; padding: 10px 12px; border-radius: 7px; color: #d3dcf4; font-size: 12px; text-align: left; }
+.submenu a:hover, .submenu a:focus-visible { transform: none; border-color: transparent; background: #2868d7; }
 
 .pag-contenido { background: radial-gradient(ellipse at 8% 18%, #7739cf12, transparent 26rem), radial-gradient(ellipse at 94% 65%, #08bfdc12, transparent 28rem), var(--paper); }
 .contenido-sitio { display: grid; width: min(100%, 1120px); gap: 20px; min-height: 100%; margin: 0 auto; padding: clamp(26px, 4vw, 46px) 20px; }
 .contenido-sitio section { width: min(100%, 60rem); margin: 0 auto; padding: clamp(24px, 4vw, 38px); border: 1px solid #ffffff; border-radius: 15px; background: #ffffffeb; box-shadow: 0 8px 24px #17234a12; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.contenido-sitio section[id] { scroll-margin-top: 20px; }
 .contenido-sitio section:not(#inicio):hover { transform: translateY(-5px); border-color: #d3dcf0; box-shadow: 0 18px 36px #17234a1c; }
 .contenido-sitio #inicio { position: relative; overflow: hidden; min-height: 230px; display: flex; flex-direction: column; justify-content: center; border-color: #ffffff24; background: radial-gradient(circle at 86% 22%, #08bfdc52 0 4rem, transparent 4.1rem), radial-gradient(circle at 100% 100%, #ef812748 0 8rem, transparent 8.1rem), linear-gradient(112deg, #111a3b 0%, #285a91 48%, #7739cf 100%); background-size: 180% 180%; color: var(--white); box-shadow: 0 20px 44px #233d7938; animation: gradient-drift 12s ease-in-out infinite; }
 .contenido-sitio #inicio::after { position: absolute; right: 7%; bottom: -7rem; width: 18rem; height: 18rem; border: 1px solid #ffffff40; border-radius: 50%; box-shadow: 0 0 0 20px #ffffff10, 0 0 0 42px #ffffff09; content: ""; pointer-events: none; }
@@ -109,6 +119,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .cabecera { padding-right: 16px; padding-left: 16px; }
   .navegador { justify-content: flex-start; gap: 3px; padding: 7px 10px; }
   .navegador a { padding: 8px 10px; font-size: 12px; }
+  .menu-desplegable { width: calc(100% - 20px); }
+  .menu-desplegable summary { width: fit-content; padding: 8px 10px; font-size: 12px; }
+  .submenu { position: static; width: 100%; margin-top: 5px; transform: none; }
   .contenido-sitio { gap: 12px; padding: 18px 14px 24px; }
   .pagina-equipo { padding: 20px 14px 28px; }
   .foto-equipo { height: 220px; }
