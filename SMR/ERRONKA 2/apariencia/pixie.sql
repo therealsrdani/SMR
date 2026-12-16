@@ -120,9 +120,9 @@ INSERT INTO productos (id, nombre, descripcion, categoria, precio, imagen_url, d
 (2, 'Pixie 2', 'Logotipo sin letras', 'NFT', 10.00, 'https://i.postimg.cc/jSQL004H/Emblema-cibernetico-de-microchip-alado.png', 'Disponible', '2026-12-21 07:00:00', '2026-12-21 07:00:00');
 
 INSERT INTO solicitudes_ausencia (id, empleado_id, usuario, tipo, fecha_inicio, fecha_fin, comentarios, creada_en, estado) VALUES
-(1, 1, 'empleado', 'Otro permiso', '2026-10-28', '2026-10-29', 'Tengo médico', '2026-10-28 11:20:15', 'cerrada'),
-(2, 1, 'empleado', 'Vacaciones', '2026-10-28', '2026-11-29', 'me voy a madrid', '2026-10-28 11:21:41', 'cerrada'),
-(3, 3, 'eva', 'Asunto propio', '2026-11-30', '2026-12-01', 'Tengo que hacer cosas de chicas', '2026-10-28 12:05:34', 'enviada'),
+(1, 1, 'empleado', 'Otro permiso', '2026-10-28', '2026-10-29', 'test', '2026-10-28 11:20:15', 'cerrada'),
+(2, 1, 'empleado', 'Vacaciones', '2026-10-28', '2026-11-29', 'test', '2026-10-28 11:21:41', 'cerrada'),
+(3, 3, 'eva', 'Asunto propio', '2026-11-30', '2026-12-01', 'test', '2026-10-28 12:05:34', 'enviada'),
 (4, 1, 'empleado', 'Permiso retribuido', '0123-03-12', '3222-03-12', 'asdasd', '2026-10-29 12:48:49', 'en_revision');
 
 INSERT INTO usuarios (id, usuario, password, nombre, rol) VALUES
