@@ -1,0 +1,32 @@
+
+### USUARIOS Y CONTRASEÑAS BBDD
+- Empleado:
+    - Username: empleado
+    - Password: intranet
+- Administrador:
+    - Username: admin
+    - Password: admin123321
+- Eva:
+    - Username: eva
+    - Password: eva123321
+- Dani:
+    - Username: dani
+    - Password: dani123321
+- Ane:
+    - Username: ane
+    - Password: ane123321
+- Salbentak:
+    - Username: salbentak1 , salbentak2 , salbentak3 , salbentak 4
+    - Password: venta123321
+- Baliabideak:
+    - Username: baliabideak1 , baliabideak2 , baliabideak3 , baliabideak4
+    - Password: recursos123321
+- Admins:
+    - Username: admin1 , admin2 , admin3
+    - Password: administrador123
+- Empleados:
+    - Username: empleado1 , empleado2 , empleado3 , empleado4 , empleado5
+    - Password: empleado123
+- Invitados:
+    - Username: guest1 , guest2 , guest3 , guest4
+    - Password: invitado123

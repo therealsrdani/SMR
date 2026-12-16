@@ -102,10 +102,12 @@ COMMIT;
 -- inserciones de info en las tablas --
 
 INSERT INTO horarios (id, equipo, lunes_jueves, viernes, modalidad, responsable, actualizado_en) VALUES
-(1, 'Roma S.L.', '08:00 - 16:00', '07:00 - 15:00', 'Presencial', 'Admin', '2026-10-29 07:30:10');
+(1, 'Team Alpha', '08:00 - 16:00', '07:00 - 15:00', 'Presencial', 'Admin', '2026-12-21 07:00:00'),
+(2, 'Team Beta', '09:00 - 17:00', '08:00 - 16:00', 'Remoto', 'Admin', '2026-12-21 07:00:00'),
+(3, 'Team Gamma', '10:00 - 18:00', '09:00 - 17:00', 'Híbrido', 'Admin', '2026-12-21 07:00:00');
 
 INSERT INTO mensajes_solicitud (id, solicitud_id, autor_id, autor, rol, mensaje, creada_en) VALUES
-(1, 2, 2, 'Administrador', 'Director', 'tu madre en tanga', '2026-10-28 12:01:25'),
+(1, 2, 2, 'Administrador', 'Director', 'testing', '2026-10-28 12:01:25'),
 (2, 2, 1, 'Nombre del empleado', 'Empleado', 'asd', '2026-10-28 12:02:36'),
 (3, 1, 4, 'Daniel Ruiz', 'Director', 'Buenas, vale', '2026-10-29 07:34:19'),
 (4, 1, 2, 'Administrador', 'Director', 'test', '2026-10-29 07:35:36'),
@@ -114,7 +116,8 @@ INSERT INTO mensajes_solicitud (id, solicitud_id, autor_id, autor, rol, mensaje,
 (7, 4, 2, 'Administrador', 'Director', 'asdasd', '2026-10-29 12:49:15');
 
 INSERT INTO productos (id, nombre, descripcion, categoria, precio, imagen_url, disponibilidad, creado_en, actualizado_en) VALUES
-(1, 'Mbappe', 'Mbappe Meme NFT', 'NFT', 240.00, 'https://i.pinimg.com/736x/3f/14/4c/3f144cebb501666f83a5ebe2f9bc37a6.jpg', 'Disponible', '2026-10-29 07:31:30', '2026-10-29 07:31:30');
+(1, 'Pixie 1', 'Logotipo con letras', 'NFT', 15.00, 'https://i.postimg.cc/8Pf6Y0YL/Logotipo-Pixie-Cibertecnologico.png', 'Disponible', '2026-12-21 07:00:00', '2026-12-21 07:00:00');
+(2, 'Pixie 2', 'Logotipo sin letras', 'NFT', 10.00, 'https://i.postimg.cc/jSQL004H/Emblema-cibernetico-de-microchip-alado.png', 'Disponible', '2026-12-21 07:00:00', '2026-12-21 07:00:00');
 
 INSERT INTO solicitudes_ausencia (id, empleado_id, usuario, tipo, fecha_inicio, fecha_fin, comentarios, creada_en, estado) VALUES
 (1, 1, 'empleado', 'Otro permiso', '2026-10-28', '2026-10-29', 'Tengo médico', '2026-10-28 11:20:15', 'cerrada'),
